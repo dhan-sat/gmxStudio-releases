@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dhan-sat.github.io/gmxStudio-releases/sitemap.xml
