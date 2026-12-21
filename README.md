@@ -129,4 +129,3 @@ Copyright © 2026 **Dhananjay Sateesh**. All Rights Reserved.
 Licensed under **Proprietary — Free for Academic & Non-Commercial Research Only** (a commercial license is required for industry or for-profit use). Dynamically links to **PySide6** (`LGPL-3.0`); see [`THIRD_PARTY_NOTICES.txt`](THIRD_PARTY_NOTICES.txt) and [`LICENSE`](LICENSE).
 
 
-google-site-verification: google37a166063a751e80.html
