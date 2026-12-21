@@ -1,0 +1,47 @@
+THIRD-PARTY OPEN-SOURCE SOFTWARE NOTICES — gmxStudio 3.6.0
+Copyright (c) 2026 Dhananjay Sateesh. All Rights Reserved.
+
+gmxStudio 3.6.0 dynamically links to open-source libraries and invokes independent
+external command-line scientific tools. Full license notices for bundled and linked
+components are listed below.
+
+================================================================================
+1. PySide6 / Qt for Python (GNU Lesser General Public License v3.0 — LGPL-3.0)
+================================================================================
+Copyright (C) The Qt Company Ltd.
+License: GNU Lesser General Public License version 3 (LGPL-3.0)
+Source & full license text: https://www.qt.io/licensing/open-source-lgpl-obligations
+                            https://www.gnu.org/licenses/lgpl-3.0.html
+
+LGPL-3.0 Relinking & Library Replacement Notice:
+In compiled standalone distributions (/opt/gmxstudio/), Qt and PySide6 shared
+libraries (*.so) are dynamically linked and kept as separate files inside the
+installation directory so users may replace or relink them with compatible
+versions of Qt/PySide6 in accordance with Section 4 of the GNU LGPL v3.0.
+
+================================================================================
+2. PyOpenGL (BSD-3-Clause License)
+================================================================================
+Copyright (c) 1997-1998 by James Hugunin and contributors; PyOpenGL contributors.
+Redistribution and use in source and binary forms, with or without modification,
+are permitted provided that the BSD-3-Clause conditions are met.
+https://github.com/mcfletch/pyopengl/blob/master/license.txt
+
+================================================================================
+3. NumPy, SciPy & Matplotlib
+================================================================================
+- NumPy: BSD-3-Clause License (https://numpy.org/doc/stable/license.html)
+- SciPy: BSD-3-Clause License (https://scipy.org/about/)
+- Matplotlib: PSF-based License (https://matplotlib.org/stable/users/project/license.html)
+- Python cryptography: Dual-licensed under Apache-2.0 or BSD-3-Clause
+
+================================================================================
+4. Independent External Scientific Tools (Invoked via OS Subprocess Only)
+================================================================================
+gmxStudio does NOT statically link against these tools; it invokes user-installed
+system binaries over standard OS subprocess interfaces:
+- GROMACS (LGPL-2.1): https://www.gromacs.org/
+- AutoDock Vina (Apache-2.0): https://vina.scripps.edu/
+- Open Babel (GPL-2.0): https://openbabel.org/
+- FFmpeg (LGPL/GPL): https://ffmpeg.org/
+- UCSF ChimeraX (optional, user-installed): https://www.rbvi.ucsf.edu/chimerax/
