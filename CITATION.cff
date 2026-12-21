@@ -1,9 +1,12 @@
 cff-version: 1.2.0
 title: "gmxStudio: Linux Desktop Molecular Dynamics, Docking & 3D Visualization Workstation"
-message: "If you use gmxStudio in your research or publications, please cite it using the metadata below (along with the underlying simulation and docking engines such as GROMACS, AutoDock Vina, and Open Babel)."
+message: "If you use gmxStudio in your research or publications, please cite it using the metadata below (along with the underlying simulation and docking engines such as GROMACS, Martini 3, AutoDock Vina, and Open Babel)."
 type: software
 version: "3.6.0"
 date-released: "2026-12-21"
+doi: 10.5281/zenodo.25491136
+url: "https://doi.org/10.5281/zenodo.25491136"
+repository-code: "https://github.com/dhan-sat/gmxStudio-releases"
 license-url: "https://github.com/dhan-sat/gmxStudio-releases/blob/main/LICENSE"
 authors:
   - family-names: Sateesh
@@ -11,14 +14,20 @@ authors:
 keywords:
   - GROMACS
   - molecular dynamics
+  - Martini 3
+  - coarse-grained MD
+  - OpenSYCL
+  - Intel oneAPI
   - computational biophysics
   - molecular docking
   - AutoDock Vina
   - OpenGL
   - Linux desktop
-  - PyQt6
+  - PySide6
 abstract: >-
-  gmxStudio is an open-source Linux desktop graphical workstation for GROMACS
-  molecular dynamics simulations, AutoDock Vina molecular docking, depth-buffered
-  OpenGL 3D molecular visualization, and trajectory analysis with reproducible
-  project provenance and durable job management.
+  gmxStudio is a Linux desktop graphical workstation for all-atom and Martini 3
+  coarse-grained GROMACS molecular dynamics simulations (with OpenSYCL/oneAPI,
+  CUDA, and ROCm GPU auto-tuning), AutoDock Vina/GNINA/Smina molecular docking,
+  depth-buffered OpenGL 3D molecular visualization, and automated 44-metric
+  trajectory analysis with reproducible project provenance and Ed25519-signed
+  binary releases.
