@@ -1,4 +1,4 @@
-# gmxStudio v3.7.0 — Scientific & Engineering Source-Code Audit Guide
+# gmxStudio v3.8.0 — Scientific & Engineering Source-Code Audit Guide
 
 This guide maps the core scientific modules of **gmxStudio** so reviewers, collaborators, and mentors can directly inspect simulation parameter generation, topology handling, GPU execution, docking preparation, and trajectory mathematics.
 
@@ -18,7 +18,7 @@ This guide maps the core scientific modules of **gmxStudio** so reviewers, colla
 
 - **Verified by automated tests:** MDP parameter generation/validation, Martini 3 Ramachandran $\phi/\psi$ fallback, ElNeDyn toggle & `C-rescale` barostat, 3-tier GPU step-down & virtual-site `-update cpu`, 3-stage PBC unwrapping, dynamic index resolution, all 9 Aggregation/IDP/Multi-Replica algorithms, OpenGL rendering/picking, and Nuitka-safe dependency installers.
 - **Export-only (not yet integrated live runners):** Umbrella Sampling, Steered MD, REMD, FEP/TI, and PLUMED metadynamics generate validated templates and submission scripts rather than managing interactive multi-window cluster orchestration.
-- **Configurable heuristic:** The Auto Mode `3,000`-atom CPU/GPU crossover threshold is an empirical starting heuristic adjustable in **Settings** (`500–50,000` atoms) to match each workstation's GPU architecture and PME workload.
+- **Configurable heuristic:** The Auto Mode `3,000`-atom CPU/GPU crossover threshold is an empirical starting heuristic adjustable in **Settings** (`500–50,000` atoms) to match each machine's GPU architecture and PME workload.
 
 ## 3. Running Tests & Benchmarks Locally
 

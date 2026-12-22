@@ -1,7 +1,7 @@
-THIRD-PARTY OPEN-SOURCE SOFTWARE NOTICES — gmxStudio 3.6.0
+THIRD-PARTY OPEN-SOURCE SOFTWARE NOTICES — gmxStudio 3.8.0
 Copyright (c) 2026 Dhananjay Sateesh. All Rights Reserved.
 
-gmxStudio 3.6.0 dynamically links to open-source libraries and invokes independent
+gmxStudio 3.8.0 dynamically links to open-source libraries and invokes independent
 external command-line scientific tools. Full license notices for bundled and linked
 components are listed below.
 

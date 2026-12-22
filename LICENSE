@@ -1,9 +1,9 @@
-GMXSTUDIO 3.6.0 — SOFTWARE LICENSE & END-USER AGREEMENT
+GMXSTUDIO 3.8.0 — SOFTWARE LICENSE & END-USER AGREEMENT
 Copyright (c) 2026 Dhananjay Sateesh. All Rights Reserved.
 License: Proprietary — Free for Academic & Non-Commercial Research Only
 
 1. GRANT OF LICENSE
-gmxStudio 3.6.0 is proprietary scientific software created and copyrighted by Dhananjay Sateesh. Subject to the terms of this Agreement, you are granted a non-exclusive, non-transferable license to install and use the compiled binary solely for:
+gmxStudio 3.8.0 is proprietary scientific software created and copyrighted by Dhananjay Sateesh. Subject to the terms of this Agreement, you are granted a non-exclusive, non-transferable license to install and use the compiled binary solely for:
 - Academic, educational, and non-commercial scientific research.
 - Peer review and reproducibility verification by journal editors and referees.
 Commercial, corporate, or for-profit use requires a separate written commercial license from Dhananjay Sateesh.
@@ -11,11 +11,11 @@ Commercial, corporate, or for-profit use requires a separate written commercial 
 2. RESTRICTIONS
 You may NOT:
 - Reverse-engineer, decompile, disassemble, or extract source code from the compiled gmxStudio binary or .deb package.
-- Modify, patch, bypass integrity checks, or create derivative works based on gmxStudio 3.6.0.
+- Modify, patch, bypass integrity checks, or create derivative works based on gmxStudio 3.8.0.
 - Redistribute, sublicense, rent, or host the software or modified builds without prior written permission.
 
 3. SCIENTIFIC & RESEARCH RESPONSIBILITY
-gmxStudio provides an integrated graphical and command-line workstation for preparing biomolecular structures, parameterizing ligands, configuring force fields, executing GROMACS Molecular Dynamics (MD) simulations, and analyzing trajectories. Users remain solely responsible for:
+gmxStudio provides an integrated graphical and command-line software suite for preparing biomolecular structures, parameterizing ligands, configuring force fields, executing GROMACS Molecular Dynamics (MD) simulations, and analyzing trajectories. Users remain solely responsible for:
 - Verifying force-field compatibility, protonation states, ligand partial charges, and membrane/solvent equilibration protocols prior to scientific publication.
 - Citing the gmxStudio publication, GROMACS, and any third-party force fields, databases (RCSB PDB, AlphaFold DB, PubChem, UniProt), or external tools (UCSF ChimeraX, AutoDock Vina, FFmpeg, OpenBabel, DSSP, ACPYPE, vermouth/martinize2, PLUMED) used in research workflows.
 
