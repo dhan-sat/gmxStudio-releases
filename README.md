@@ -1,6 +1,6 @@
 # gmxStudio
 
-**An Integrated Software Suite for Molecular Dynamics, Docking, and Structural Analysis**
+**GROMACS Studio & GUI — An Integrated Software Suite for Molecular Dynamics, Docking, and Structural Analysis**
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25491136.svg)](https://doi.org/10.5281/zenodo.25491136)
 [![Version](https://img.shields.io/badge/Version-3.8.0-0D9488.svg)](CHANGELOG.md)
