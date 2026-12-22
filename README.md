@@ -1,9 +1,9 @@
 # gmxStudio
 
-**Linux Desktop Workstation for All-Atom & Martini 3 Coarse-Grained GROMACS Molecular Dynamics, Docking & 3D Visualization**
+**An Integrated Computational Biophysics Workstation for Molecular Simulation, Structural Analysis & Reproducible Research**
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25491136.svg)](https://doi.org/10.5281/zenodo.25491136)
-[![Version](https://img.shields.io/badge/Version-3.6.0-0D9488.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/Version-3.7.0-0D9488.svg)](CHANGELOG.md)
 [![Platform: Linux](https://img.shields.io/badge/Platform-Ubuntu%20%7C%20Debian%20Linux-E95420.svg)](packaging/deb/build_deb.sh)
 [![Engine: GROMACS](https://img.shields.io/badge/Engine-GROMACS%202022--2026-2563EB.svg)](https://www.gromacs.org/)
 [![License: Proprietary Academic](https://img.shields.io/badge/License-Free%20for%20Academic%20Research-1D4ED8.svg)](LICENSE)
@@ -66,7 +66,17 @@
 - **All-Atom & Martini 3 Auto-Group Resolution**: Dynamically resolves `Backbone`/`C-alpha` vs. Martini 3 `BB` beads via `gmx make_ndx` with zero hardcoded index numbers.
 - **Publication-Ready Outputs**: High-resolution Matplotlib PNG plots plus automatic **`analysis_summary.json`** and **`analysis_summary.csv`** summary tables saved in `08_analysis/`.
 
-### 7. HPC Export, Reproducibility & Cryptographic Integrity
+### 7. Protein Aggregation, IDP Ensemble & Multi-Replica Workbench (New in v3.7.0)
+- **Amyloid & Protein–Protein Interface Analysis**: Intermolecular hydrogen bonds, per-residue inter-chain contact maps and aggregation-interface hotspot ranking, intra- vs. inter-chain salt-bridge occupancy, and inter-chain minimum/COM distance distributions.
+- **Secondary Structure & Hydrophobic Exposure**: Time-resolved $\beta$-sheet / $\alpha$-helix / turn / coil evolution and total vs. hydrophobic SASA exposure tracking.
+- **IDP Ensemble Geometry & Conformational Transitions**: Radius of gyration ($R_g$), end-to-end distance ($R_{ee}$), Flory ratio ($R_{ee}/R_g$), normalized asphericity $\Delta$, and GROMOS clustering with Markov state-transition matrices.
+- **Multi-Replica Launch & Convergence**: Launch $1\text{–}10$ independent velocity-seeded production replicas directly from the Batch Pipeline and quantify sampling convergence via pooled SEM, split-half drift, and pairwise Jensen–Shannon divergence (JSD).
+
+### 8. Reproducible Scientific Benchmark Suite & Source-Code Audit Guide (New in v3.7.0)
+- **`benchmarks/run_benchmarks.py`**: Protocol-level all-atom CLI equivalence checks, Martini 3 folded vs. IDP verification, heavy-atom redocking RMSD harness ($\le 2.0\text{ \AA}$), and hardware auto-tuning crossover audit (explicitly treating the 3,000-atom threshold as a configurable empirical heuristic).
+- **`docs/SCIENTIFIC_AUDIT_GUIDE.md`**: Direct source-code map for independent scientific and engineering peer review.
+
+### 9. HPC Export, Reproducibility & Cryptographic Integrity
 - **SLURM & PBS Script Generator**: Generates ready-to-submit cluster batch scripts with Martini 3-aware GPU flags (`-nb gpu -bonded gpu -update cpu` vs. `-nb gpu -pme gpu -bonded gpu`).
 - **Reproducible Provenance**: Portable `project.json` (Schema v2) with relative paths, SHA-256 checksums, crash-resilient `JobManager` (`jobs.json`), and a full **Reproducible Command Log** for methods sections and peer review.
 - **Cryptographically Signed Releases**: Official binary `.deb` releases are compiled with Nuitka `--standalone` and signed with the author's **Ed25519** private key (`gmxstudio --verify`).
@@ -79,7 +89,7 @@ Download the latest signed `.deb` from the [GitHub Releases](https://github.com/
 
 ```bash
 sudo apt-get update
-sudo apt-get install -y ./gmxstudio_3.6.0_amd64.deb
+sudo apt-get install -y ./gmxstudio_3.7.0_amd64.deb
 gmxstudio --version
 gmxstudio
 ```
@@ -98,14 +108,14 @@ gmxstudio --verify
 If you use **gmxStudio** in your research or publications, please cite it using the official Zenodo DOI ([`https://doi.org/10.5281/zenodo.25491136`](https://doi.org/10.5281/zenodo.25491136)), click **Cite this repository** in GitHub, run `gmxstudio --cite`, or open **Help → Cite gmxStudio** inside the app:
 
 **APA:**
-> Sateesh, D. (2026). *gmxStudio* (Version 3.6.0) [Computer software]. https://doi.org/10.5281/zenodo.25491136
+> Sateesh, D. (2026). *gmxStudio* (Version 3.7.0) [Computer software]. https://doi.org/10.5281/zenodo.25491136
 
 **BibTeX:**
 ```bibtex
 @software{sateesh_2026_gmxstudio,
   author       = {Dhananjay Sateesh},
   title        = {gmxStudio: Linux Desktop Molecular Dynamics, Docking & 3D Visualization Workstation},
-  version      = {3.6.0},
+  version      = {3.7.0},
   year         = {2026},
   publisher    = {GitHub / Zenodo},
   doi          = {10.5281/zenodo.25491136},
@@ -127,5 +137,3 @@ When publishing results generated with gmxStudio, please also cite the underlyin
 
 Copyright © 2026 **Dhananjay Sateesh**. All Rights Reserved.  
 Licensed under **Proprietary — Free for Academic & Non-Commercial Research Only** (a commercial license is required for industry or for-profit use). Dynamically links to **PySide6** (`LGPL-3.0`); see [`THIRD_PARTY_NOTICES.txt`](THIRD_PARTY_NOTICES.txt) and [`LICENSE`](LICENSE).
-
-

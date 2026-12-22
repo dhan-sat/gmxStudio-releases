@@ -1,8 +1,8 @@
 cff-version: 1.2.0
-title: "gmxStudio: Linux Desktop Molecular Dynamics, Docking & 3D Visualization Workstation"
+title: "gmxStudio: Integrated Computational Biophysics Workstation for Molecular Simulation, Structural Analysis & Reproducible Research"
 message: "If you use gmxStudio in your research or publications, please cite it using the metadata below (along with the underlying simulation and docking engines such as GROMACS, Martini 3, AutoDock Vina, and Open Babel)."
 type: software
-version: "3.6.0"
+version: "3.7.0"
 date-released: "2026-12-21"
 doi: 10.5281/zenodo.25491136
 url: "https://doi.org/10.5281/zenodo.25491136"
