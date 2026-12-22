@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>gmxStudio — Linux Desktop Workstation for GROMACS &amp; Martini 3 Molecular Dynamics</title>
+  <title>gmxStudio: Integrated Computational Biophysics Workstation for Molecular Simulation, Structural Analysis &amp; Reproducible Research</title>
   <meta name="description" content="gmxStudio is a native Linux desktop workstation (PySide6 / PyOpenGL) for all-atom and Martini 3 coarse-grained GROMACS molecular dynamics, AutoDock Vina/GNINA/Smina docking, 3D visualization, and 44-metric automated trajectory analysis.">
   <meta name="keywords" content="gmxStudio, GROMACS GUI, Martini 3, coarse-grained molecular dynamics, AutoDock Vina, GNINA, Smina, OpenSYCL, Intel Arc GPU, CUDA, ROCm, computational biophysics, Linux molecular dynamics workstation">
   <meta name="author" content="Dhananjay Sateesh">
@@ -15,18 +15,18 @@
   <!-- Open Graph / Social -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://dhan-sat.github.io/gmxStudio-releases/">
-  <meta property="og:title" content="gmxStudio v3.7.0 — GROMACS &amp; Martini 3 Molecular Dynamics Workstation">
+  <meta property="og:title" content="gmxStudio v3.7.0 — Integrated Computational Biophysics Workstation">
   <meta property="og:description" content="Native Linux workstation for all-atom &amp; Martini 3 GROMACS MD, AutoDock Vina/GNINA/Smina docking, OpenGL 3D visualization, OpenSYCL/CUDA/ROCm GPU auto-tuning, and 44-metric trajectory analysis.">
   <meta property="og:image" content="https://dhan-sat.github.io/gmxStudio-releases/screenshots/05_batch_pipeline.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="gmxStudio v3.7.0 — Linux Molecular Dynamics Workstation">
+  <meta name="twitter:title" content="gmxStudio v3.7.0 — Integrated Computational Biophysics Workstation">
   <meta name="twitter:description" content="End-to-end GROMACS all-atom &amp; Martini 3 CGMD, docking, OpenGL 3D viewer, and 44-metric trajectory analysis on Linux.">
   <meta name="twitter:image" content="https://dhan-sat.github.io/gmxStudio-releases/screenshots/05_batch_pipeline.jpg">
 
   <!-- Scholarly Citation Metadata -->
-  <meta name="citation_title" content="gmxStudio: Linux Desktop Molecular Dynamics, Docking &amp; 3D Visualization Workstation">
+  <meta name="citation_title" content="gmxStudio: Integrated Computational Biophysics Workstation for Molecular Simulation, Structural Analysis &amp; Reproducible Research">
   <meta name="citation_author" content="Sateesh, Dhananjay">
-  <meta name="citation_publication_date" content="2026/12/21">
+  <meta name="citation_publication_date" content="2026/12/22">
   <meta name="citation_doi" content="10.5281/zenodo.25491136">
   <meta name="citation_public_url" content="https://doi.org/10.5281/zenodo.25491136">
 
@@ -520,8 +520,16 @@
             <p>Hardware-accelerated <code>QOpenGLWidget</code> viewport (24-bit depth, 4× MSAA) with secondary-structure cartoons, translucent surfaces, ray-sphere atom picking, 2-atom distance measurement (Å), and Kabsch-aligned trajectory playback.</p>
           </article>
           <article class="card">
-            <h3>44-Metric Analysis &amp; HPC Export</h3>
-            <p>Automatic 3-stage PBC unwrapping (<code>whole → nojump → center/fit</code>), dynamic Martini 3 <code>BB</code> group resolution, publication-ready Matplotlib figures, <code>analysis_summary.json/csv</code>, and Martini-aware SLURM/PBS cluster script generation.</p>
+            <h3>Aggregation, IDP &amp; Multi-Replica Workbench</h3>
+            <p>Intermolecular H-bonds, contact maps &amp; interface hotspots, &beta;-sheet evolution, hydrophobic SASA, salt bridges, GROMOS clustering with Markov transitions, IDP geometry (<em>R<sub>g</sub></em>, <em>R<sub>ee</sub></em>/<em>R<sub>g</sub></em>, asphericity), and multi-replica JSD convergence.</p>
+          </article>
+          <article class="card">
+            <h3>44-Metric Analysis &amp; Benchmarks</h3>
+            <p>Automatic 3-stage PBC unwrapping (<code>whole → nojump → center/fit</code>), dynamic Martini 3 <code>BB</code> resolution, Matplotlib plots, JSON/CSV export, reproducible benchmark suite (<code>benchmarks/</code>), and source-code audit guide.</p>
+          </article>
+          <article class="card">
+            <h3>HPC Export &amp; Reproducibility</h3>
+            <p>Martini-aware SLURM/PBS cluster script generation, relative-path Schema v2 <code>project.json</code> provenance, SHA-256 checksums, crash-resilient job tracking, and Ed25519-signed standalone releases.</p>
           </article>
         </div>
       </div>
@@ -608,10 +616,10 @@ gmxstudio --verify</pre>
           <p>Sateesh, D. (2026). <em>gmxStudio</em> (Version 3.7.0) [Computer software]. <a href="https://doi.org/10.5281/zenodo.25491136" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25491136</a></p>
         </div>
         <div class="code-wrap">
-          <button class="copy-btn" type="button" data-copy="@software{sateesh_2026_gmxstudio,&#10;  author       = {Dhananjay Sateesh},&#10;  title        = {gmxStudio: Linux Desktop Molecular Dynamics, Docking &amp; 3D Visualization Workstation},&#10;  version      = {3.7.0},&#10;  year         = {2026},&#10;  publisher    = {GitHub / Zenodo},&#10;  doi          = {10.5281/zenodo.25491136},&#10;  url          = {https://doi.org/10.5281/zenodo.25491136},&#10;  license      = {Proprietary (Free for Academic &amp; Non-Commercial Research)}&#10;}">Copy BibTeX</button>
+          <button class="copy-btn" type="button" data-copy="@software{sateesh_2026_gmxstudio,&#10;  author       = {Dhananjay Sateesh},&#10;  title        = {gmxStudio: Integrated Computational Biophysics Workstation for Molecular Simulation, Structural Analysis &amp; Reproducible Research},&#10;  version      = {3.7.0},&#10;  year         = {2026},&#10;  publisher    = {GitHub / Zenodo},&#10;  doi          = {10.5281/zenodo.25491136},&#10;  url          = {https://doi.org/10.5281/zenodo.25491136},&#10;  license      = {Proprietary (Free for Academic &amp; Non-Commercial Research)}&#10;}">Copy BibTeX</button>
 <pre>@software{sateesh_2026_gmxstudio,
   author       = {Dhananjay Sateesh},
-  title        = {gmxStudio: Linux Desktop Molecular Dynamics, Docking &amp; 3D Visualization Workstation},
+  title        = {gmxStudio: Integrated Computational Biophysics Workstation for Molecular Simulation, Structural Analysis &amp; Reproducible Research},
   version      = {3.7.0},
   year         = {2026},
   publisher    = {GitHub / Zenodo},
