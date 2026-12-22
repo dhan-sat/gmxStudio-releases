@@ -1,6 +1,6 @@
 # gmxStudio
 
-**An Integrated Computational Biophysics Workstation for Molecular Simulation, Structural Analysis & Reproducible Research**
+**An Integrated Software Suite for Molecular Dynamics, Docking, and Structural Analysis**
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25491136.svg)](https://doi.org/10.5281/zenodo.25491136)
 [![Version](https://img.shields.io/badge/Version-3.7.0-0D9488.svg)](CHANGELOG.md)
@@ -8,11 +8,11 @@
 [![Engine: GROMACS](https://img.shields.io/badge/Engine-GROMACS%202022--2026-2563EB.svg)](https://www.gromacs.org/)
 [![License: Proprietary Academic](https://img.shields.io/badge/License-Free%20for%20Academic%20Research-1D4ED8.svg)](LICENSE)
 
-**gmxStudio** is a native Linux desktop workstation (`PySide6` / `PyOpenGL`) that unifies end-to-end **GROMACS** all-atom and **Martini 3** coarse-grained molecular dynamics, **AutoDock Vina / GNINA / Smina** molecular docking, sequence/chemistry modeling, depth-buffered **OpenGL 3D visualization**, **44-metric automated trajectory analysis**, live **CPU / RAM / Intel XPU / NVIDIA / AMD GPU** telemetry, and **SLURM / PBS HPC** script export inside a single reproducible workspace.
+**gmxStudio** is a native Linux software suite (`PySide6` / `PyOpenGL`) that unifies end-to-end **GROMACS** all-atom and **Martini 3** coarse-grained molecular dynamics, **AutoDock Vina / GNINA / Smina** molecular docking, sequence/chemistry modeling, depth-buffered **OpenGL 3D visualization**, **44-metric automated trajectory analysis**, live **CPU / RAM / Intel XPU / NVIDIA / AMD GPU** telemetry, and **SLURM / PBS HPC** script export inside a single reproducible workspace.
 
 ---
 
-## Workstation Gallery
+## Interface Gallery
 
 | Project Initialization & Guided Workflow | Online Database Search (RCSB PDB, AlphaFold DB, PubChem) |
 | :---: | :---: |
@@ -114,7 +114,7 @@ If you use **gmxStudio** in your research or publications, please cite it using 
 ```bibtex
 @software{sateesh_2026_gmxstudio,
   author       = {Dhananjay Sateesh},
-  title        = {gmxStudio: Linux Desktop Molecular Dynamics, Docking & 3D Visualization Workstation},
+  title        = {gmxStudio: An Integrated Software Suite for Molecular Dynamics, Docking, and Structural Analysis},
   version      = {3.7.0},
   year         = {2026},
   publisher    = {GitHub / Zenodo},

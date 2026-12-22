@@ -1,6 +1,6 @@
 {
-  "title": "gmxStudio: Linux Desktop Molecular Dynamics, Docking & 3D Visualization Workstation",
-  "description": "Open-source Linux desktop graphical workstation for GROMACS molecular dynamics simulations, AutoDock Vina molecular docking, depth-buffered OpenGL 3D molecular visualization, and trajectory analysis with reproducible project provenance.",
+  "title": "gmxStudio: An Integrated Software Suite for Molecular Dynamics, Docking, and Structural Analysis",
+  "description": "Open-source Linux desktop graphical software suite for GROMACS molecular dynamics simulations, AutoDock Vina molecular docking, depth-buffered OpenGL 3D molecular visualization, and trajectory analysis with reproducible project provenance.",
   "upload_type": "software",
   "access_right": "open",
   "notes": "Proprietary — Free for Academic & Non-Commercial Research Only (Copyright 2026 Dhananjay Sateesh)",

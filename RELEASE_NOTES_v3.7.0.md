@@ -1,13 +1,13 @@
 # gmxStudio v3.7.0 Release Notes
 
-**Release Date:** 2026-12-21  
+**Release Date:** 2026-12-22  
 **Official Zenodo DOI:** [`https://doi.org/10.5281/zenodo.25491136`](https://doi.org/10.5281/zenodo.25491136)  
-**Positioning:** *An integrated computational biophysics workstation for molecular simulation, structural analysis, and reproducible research.*
+**Summary:** *An Integrated Software Suite for Molecular Dynamics, Docking, and Structural Analysis*
 
 ## What's New in v3.7.0
 
 ### 1. Protein Aggregation, IDP Ensemble & Multi-Replica Workbench
-New dedicated core engine (`gmxstudio/core/aggregation.py`) and GUI workstation tab (**Aggregation & IDP**) covering:
+New dedicated core engine (`gmxstudio/core/aggregation.py`) and GUI tab (**Aggregation & IDP**) covering:
 - **Intermolecular Hydrogen Bonds**: Per-chain pair contact dynamics (`interchain_hbonds.csv` + plot).
 - **Protein–Protein Contact Map & Interface Hotspots**: Per-residue inter-chain contact frequency heatmap and ranked aggregation-interface residues (`aggregation_interface_hotspots.csv`).
 - **Secondary-Structure & β-Sheet Evolution**: Frame-by-frame α-helix, β-sheet, turn, and coil percentages plus $\Delta\beta$-sheet tracking.
