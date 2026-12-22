@@ -2,7 +2,7 @@ cff-version: 1.2.0
 title: "gmxStudio: An Integrated Software Suite for Molecular Dynamics, Docking, and Structural Analysis"
 message: "If you use gmxStudio in your research or publications, please cite it using the metadata below (along with the underlying simulation and docking engines such as GROMACS, Martini 3, AutoDock Vina, and Open Babel)."
 type: software
-version: "3.7.0"
+version: "3.8.0"
 date-released: "2026-12-22"
 doi: 10.5281/zenodo.25491136
 url: "https://doi.org/10.5281/zenodo.25491136"

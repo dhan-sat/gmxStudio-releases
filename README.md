@@ -3,7 +3,7 @@
 **An Integrated Software Suite for Molecular Dynamics, Docking, and Structural Analysis**
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25491136.svg)](https://doi.org/10.5281/zenodo.25491136)
-[![Version](https://img.shields.io/badge/Version-3.7.0-0D9488.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/Version-3.8.0-0D9488.svg)](CHANGELOG.md)
 [![Platform: Linux](https://img.shields.io/badge/Platform-Ubuntu%20%7C%20Debian%20Linux-E95420.svg)](packaging/deb/build_deb.sh)
 [![Engine: GROMACS](https://img.shields.io/badge/Engine-GROMACS%202022--2026-2563EB.svg)](https://www.gromacs.org/)
 [![License: Proprietary Academic](https://img.shields.io/badge/License-Free%20for%20Academic%20Research-1D4ED8.svg)](LICENSE)
@@ -72,7 +72,14 @@
 - **IDP Ensemble Geometry & Conformational Transitions**: Radius of gyration ($R_g$), end-to-end distance ($R_{ee}$), Flory ratio ($R_{ee}/R_g$), normalized asphericity $\Delta$, and GROMOS clustering with Markov state-transition matrices.
 - **Multi-Replica Launch & Convergence**: Launch $1\text{–}10$ independent velocity-seeded production replicas directly from the Batch Pipeline and quantify sampling convergence via pooled SEM, split-half drift, and pairwise Jensen–Shannon divergence (JSD).
 
-### 8. Reproducible Scientific Benchmark Suite & Source-Code Audit Guide (New in v3.7.0)
+### 8. Graphical Dynamics, 11-Mode FEL Visualizer & 3D Ramachandran Studio (New in v3.8.0)
+- **Graphical Dynamics Multi-Plot Explorer**: Dedicated `.xvg` cards (H-Bonds, Ramachandran, PCA Eigenvalues, PCA Projection, RMSD, RMSF, Gyrate) with one-click single plot and **4-panel statistical Multi-Plot** (Raw Profile, Color-Coded Flexibility/Regime Regions, Frequency Distribution Histogram, Raw vs. Smoothed Trend Analysis).
+- **6-Mode Free Energy Landscape (`.xpm`) Visualizer**: Interactive **3D-Surface** (with projected base contour), **3D-Wireframe**, **Cool-warm 3D-Gradient**, **2D-Heatmap**, **2D-Contour**, and **Autoscaled 2D-Filled Contour** with live Gaussian smoothing ($\sigma$), custom colormaps, contour levels, axis/colorbar label editors, and 300/600 DPI PNG/SVG/PDF export.
+- **3D Ramachandran Landscape Mapper**: Interactive `3D Landscape` (3D density surface + projected Glycine/Proline/Other scatter), `2D Scatter`, and `2D Density` views from `rama.xvg` or direct PDB parsing.
+- **Pre-Parameterized Ligand `.zip` Bundle Import**: Direct one-click import of SwissParam / CGenFF / CHARMM-GUI / ACPYPE `.zip` archives (auto-extracting `.itp` + converting `.pdb` → `.gro` without requiring ACPYPE).
+- **Native Windows 10/11 Support**: Cross-platform hardware telemetry, Windows `gmx.exe` / Conda / MSYS2 discovery, and automated Windows x64 Nuitka standalone `.zip` and Inno Setup `.exe` installer builds.
+
+### 9. Reproducible Scientific Benchmark Suite & Source-Code Audit Guide (New in v3.7.0)
 - **`benchmarks/run_benchmarks.py`**: Protocol-level all-atom CLI equivalence checks, Martini 3 folded vs. IDP verification, heavy-atom redocking RMSD harness ($\le 2.0\text{ \AA}$), and hardware auto-tuning crossover audit (explicitly treating the 3,000-atom threshold as a configurable empirical heuristic).
 - **`docs/SCIENTIFIC_AUDIT_GUIDE.md`**: Direct source-code map for independent scientific and engineering peer review.
 
@@ -89,7 +96,7 @@ Download the latest signed `.deb` from the [GitHub Releases](https://github.com/
 
 ```bash
 sudo apt-get update
-sudo apt-get install -y ./gmxstudio_3.7.0_amd64.deb
+sudo apt-get install -y ./gmxstudio_3.8.0_amd64.deb
 gmxstudio --version
 gmxstudio
 ```
@@ -108,14 +115,14 @@ gmxstudio --verify
 If you use **gmxStudio** in your research or publications, please cite it using the official Zenodo DOI ([`https://doi.org/10.5281/zenodo.25491136`](https://doi.org/10.5281/zenodo.25491136)), click **Cite this repository** in GitHub, run `gmxstudio --cite`, or open **Help → Cite gmxStudio** inside the app:
 
 **APA:**
-> Sateesh, D. (2026). *gmxStudio* (Version 3.7.0) [Computer software]. https://doi.org/10.5281/zenodo.25491136
+> Sateesh, D. (2026). *gmxStudio* (Version 3.8.0) [Computer software]. https://doi.org/10.5281/zenodo.25491136
 
 **BibTeX:**
 ```bibtex
 @software{sateesh_2026_gmxstudio,
   author       = {Dhananjay Sateesh},
   title        = {gmxStudio: An Integrated Software Suite for Molecular Dynamics, Docking, and Structural Analysis},
-  version      = {3.7.0},
+  version      = {3.8.0},
   year         = {2026},
   publisher    = {GitHub / Zenodo},
   doi          = {10.5281/zenodo.25491136},
