@@ -8,7 +8,7 @@
 [![Engine: GROMACS](https://img.shields.io/badge/Engine-GROMACS%202022--2026-2563EB.svg)](https://www.gromacs.org/)
 [![License: Proprietary Academic](https://img.shields.io/badge/License-Free%20for%20Academic%20Research-1D4ED8.svg)](LICENSE)
 
-**gmxStudio** is a cross-platform desktop software suite (`PySide6` / `PyOpenGL`) for **Ubuntu/Debian Linux** and **Windows 10/11** that unifies end-to-end **GROMACS** all-atom and **Martini 3** coarse-grained molecular dynamics, **AutoDock Vina / GNINA / Smina** molecular docking, sequence and chemistry modeling, high-contrast depth-buffered **OpenGL 3D molecular visualization**, **44-metric automated trajectory analysis**, an **11-mode Free Energy Landscape (FEL) & Graphical Dynamics Studio**, a **Multi-Tab GROMACS File & Code Editor**, live **CPU / RAM / Disk / Intel XPU / NVIDIA / AMD GPU** telemetry, and **SLURM / PBS HPC** script export inside a single reproducible workspace.
+**gmxStudio** is a cross-platform desktop software suite (`PySide6` / `PyOpenGL`) for **Ubuntu/Debian Linux** and **Windows 10/11** that unifies end-to-end **GROMACS** all-atom and **Martini 3** coarse-grained molecular dynamics, **gmxDock-T** (built-in internal-coordinate grid, 4D ensemble, covalent, 3D FFT & neural consensus) and **AutoDock Vina / GNINA / Smina** molecular docking, sequence and chemistry modeling, high-contrast depth-buffered **OpenGL 3D molecular visualization**, **44-metric automated trajectory analysis**, an **11-mode Free Energy Landscape (FEL) & Graphical Dynamics Studio**, a **Multi-Tab GROMACS File & Code Editor**, live **CPU / RAM / Disk / Intel XPU / NVIDIA / AMD GPU** telemetry, and **SLURM / PBS HPC** script export inside a single reproducible workspace.
 
 ## Interface Gallery
 
@@ -16,7 +16,7 @@
 | :---: | :---: |
 | ![New Simulation Project](docs/screenshots/01_new_simulation.jpg) | ![Structure & Ligands](docs/screenshots/02_structure_ligands.jpg) |
 
-| Molecular Docking (AutoDock Vina / GNINA / Smina) | Modeling, Sequence Alignment & Mutation Workbench |
+| Molecular Docking (gmxDock-T / Vina / GNINA / Smina) | Modeling, Sequence Alignment & Mutation Workbench |
 | :---: | :---: |
 | ![Molecular Docking](docs/screenshots/03_molecular_docking.jpg) | ![Modeling & Chemistry](docs/screenshots/04_modeling_chemistry.jpg) |
 
@@ -55,8 +55,14 @@
 - **Automated Structure Diagnostics & Cleaning**: Single-model extraction, altloc/insertion-code preservation, missing-atom/chain-break diagnostics, hydrogen/water/HETATM stripping, and post-prep routing directly to Manual MD, Batch Pipeline, Docking, or HPC export.
 - **Modeling & Chemistry Workbench**: FASTA extraction, pairwise Needleman-Wunsch global sequence alignment, backbone point-mutation template generation with 3D preview, quality/protonation checks, ligand library & QSAR descriptors, and export-only enhanced sampling templates (Umbrella Sampling, SMD, REMD, FEP/TI, Metadynamics/PLUMED).
 
-### 5. Molecular Docking
-- **Multi-Engine Support**: Built-in orchestration for **AutoDock Vina**, **GNINA (CNN)**, and **Smina** with Open Babel Gasteiger charge preparation (no silent zero-charge fallback), automatic binding-site pocket detection, multi-molecule SDF splitting, empirical score reporting in `kcal/mol` (never fabricated `Ki`/`Kd`), CSV export, 3D pose inspection, and direct handoff to GROMACS complex MD.
+### 5. Molecular Docking & Virtual Screening (`gmxDock-T` & External Engines)
+- **Built-in `gmxDock-T` Internal-Coordinate Engine** (zero external binary required):
+  - **Receptor Preparation & 3D Pocket Finder**: Deliberate solvent policies (`strip_all`, `keep_conserved` bridging waters with $B \le 35\,\text{\AA}^2$ and $\ge 2$ polar contacts within $3.5\,\text{\AA}$, or `keep_all`), metal and cofactor retention toggles, and a vectorized 3D rolling-probe **Pocket Finder** reporting cavity volume ($\text{\AA}^3$), buriedness, hydrophobic ratio, druggability score, and lining residues.
+  - **5-Channel 3D & 4D Receptor Grid Maps**: Precomputed trilinearly interpolated 3D scalar potentials (`vdw_heavy`, `vdw_h`, `elec`, `hbond`/metal coordination, and `hydrophobic`) with 4D stacking across multiple receptor conformations (crystal states or GROMACS MD frames) for induced-fit docking.
+  - **Kinematic Tree & BPMC + L-BFGS-B Sampling**: Spanning internal-coordinate kinematic tree with Tarjan bridge/ring detection (zero bond-length distortion), Rodrigues torsion-space forward kinematics, Biased Probability Monte Carlo (preferred dihedral wells + 4D state jumps) paired with `L-BFGS-B` local minimization, configurable `Effort`, multi-seed `Repeats`, and $1.5\,\text{\AA}$ RMSD clustering.
+  - **Physics Decomposition, 3D PLIF Neural Consensus & Hitlist Thresholding**: Term-by-term score breakdown (`vdw`, `elec`, `hbond`, `hydrophobic`, `entropy`, `internal_clash`, `covalent_restraint`) visible on hover, paired with an 18-feature 3D PLIF neural rescorer (`ML Score` + `Consensus`) and optional hitlist `Cutoff` filtering.
+  - **Specialized Modes**: Standard small-molecule, **4D Ensemble (Induced Fit)**, **Covalent Tether** (e.g., `A:145:SG`), **Peptide / Macrocycle**, and **Protein-Protein (3D FFT)** global shape + electrostatics search across SO(3) Fibonacci rotations.
+- **External Engine Orchestration**: Seamless support for **AutoDock Vina**, **GNINA (CNN)**, and **Smina** with Open Babel Gasteiger charge preparation (no silent zero-charge fallback), optional 3D PLIF neural consensus rescoring, multi-molecule SDF library splitting, empirical score reporting (never fabricated `Ki`/`Kd`), ranked CSV export, 3D pose inspection, and direct ACPYPE handoff to GROMACS complex MD.
 
 ### 6. High-Contrast OpenGL 3D Molecular Viewer & Workspace Tree
 - Hardware-accelerated `QOpenGLWidget` + PyOpenGL viewport (24-bit depth buffer, 4× MSAA, jet-black scientific canvas) with vibrant secondary-structure protein cartoons (magenta α-helix ribbons, gold β-sheet strands with arrowheads, silver coil tubes), glossy `Na+` / `Cl-` ion spheres, ball-and-stick ligands, translucent VdW/SAS surfaces, depth-aware 3D ray-sphere atom picking, 2-atom distance measurement (Å), solvent/ion visibility toggles, and trajectory scrubbing with Solute Centering and Kabsch Backbone Alignment.
@@ -126,7 +132,7 @@ Both standalone Linux and Windows distributions bundle **`PySide6`**, **`PyOpenG
 1. **Check Your Engine (`Settings`)**: Confirm your detected GROMACS executable (or browse to a custom `gmx` binary), select your preferred hardware mode (**Auto**, **Force GPU**, or **Force CPU**), and toggle Light/Dark theme.
 2. **Start a Workspace (`New Simulation`)**: Choose a project directory and name, then select **All-Atom** (`AMBER`, `CHARMM`, `GROMOS`, `OPLS-AA`) or **Martini 3 Coarse-Grained MD**.
 3. **Load or Fetch Structures (`Structure & Ligands`)**: Search **RCSB PDB**, **AlphaFold DB**, or **PubChem 3D** directly, or import local `.pdb`, `.gro`, `.cif`, or pre-parameterized ligand `.zip` bundles (SwissParam, CGenFF, CHARMM-GUI, ACPYPE) and run one-click structure cleaning.
-4. **Optional Docking (`Molecular Docking`)**: Prepare receptor and ligand(s) with Open Babel Gasteiger charges, auto-detect the binding pocket, run **AutoDock Vina / GNINA / Smina**, inspect ranked `kcal/mol` poses in 3D, and hand the top complex directly to GROMACS MD.
+4. **Optional Docking (`Molecular Docking`)**: Choose deliberate water/metal/cofactor settings, run the 3D **Find Pockets** cavity detector (or auto-detect a co-crystallized ligand), select **gmxDock-T** (Standard, 4D Ensemble, Covalent Tether, Peptide, or 3D FFT Protein-Protein) or **AutoDock Vina / GNINA / Smina**, inspect ranked physics + 3D PLIF neural consensus poses in 3D, and hand the top complex directly to GROMACS MD.
 5. **Run Autonomous MD (`Batch Pipeline`)**: Enter target durations directly in `ps`, `ns`, or `µs` (exact `nsteps` and write strides are computed automatically) and run `Topology → Box → Solvate → Ions → EM → NVT → NPT → Production MD` hands-free while monitoring live CPU/RAM/GPU telemetry.
 6. **Inspect in 3D (`3D Viewer (OpenGL)`)**: Load `prod.gro` + `prod.xtc`/`.trr` (plays via bundled `MDAnalysis` or automatic `gmx trjconv` fallback), browse protein chains, ligands, ions (`ION`), and solvent (`W`), measure atom distances (Å), align backbones, and export MP4 trajectory movies.
 7. **Analyze & Plot (`Trajectory Analysis`, `Aggregation & IDP`, `Dynamics & FEL Studio`)**: Run automated 3-stage PBC unwrapping and 44 metrics (JSON/CSV + PNG), multi-replica Aggregation & IDP convergence, 11-mode `.xpm` Free Energy Landscapes, 3D Ramachandran maps, and 300/600 DPI publication-ready exports.
