@@ -1,4 +1,4 @@
-# gmxStudio v3.8.0 — Scientific & Engineering Source-Code Audit Guide
+# gmxStudio v3.9.0 — Scientific & Engineering Source-Code Audit Guide
 
 This guide maps the core scientific modules of **gmxStudio** so reviewers, collaborators, and mentors can directly inspect simulation parameter generation, topology handling, GPU execution, docking preparation, and trajectory mathematics.
 

@@ -2,6 +2,15 @@
 
 All notable changes to **gmxStudio** are documented in this file.
 
+## [3.9.0] — 2026-12-23
+### Added
+- **Shared Contracts, Backend Adapters & Live Capability Registry (`gmxstudio/core/contracts.py`, `core/backends/`, `core/registry.py`)**: Typed `BackendAdapter` protocol, `EvidenceTier`, `ValidationReport`, `ArtifactManifest`, `ProvenanceRecord`, live probes for GROMACS/Vina/Open Babel and optional tools/packages, and auto-generated `docs/CAPABILITY_MATRIX.md`.
+- **Additive Project Schema v3 (`gmxstudio/core/project.py`)**: Backward-compatible migration from Schema v1/v2 with automatic `project.v2.bak.json` backup, SHA-256 `artifact_manifests`, `provenance_dag`, and `verify_checksums()`.
+- **Scientific & Workflow Modules**: Symmetry-aware heavy-atom RMSD + resumable `screening_manifest.json` (`docking.py`), bounded non-executable selection language + exact distance/angle/dihedral geometry + auditable structure preparation report (`selection_geometry.py`), self-consistent WHAM + overlap + bootstrap uncertainty (`umbrella_analysis.py`), schema-validated experimental observable comparison with reduced $\chi^2$ (`experimental_data.py`), and durable `WorkflowDAG` + injection-safe SLURM/PBS script generator (`workflow_dag.py`).
+- **Expanded CLI (`gmxstudio/cli.py`)**: Added `capabilities [--json|--markdown]`, `prepare [--json]`, `project [--validate|--migrate|--json]`, and `dock [--dry-run|--json]`.
+### Changed
+- Relabeled built-in `gmxDock-T` and its deterministic 18-feature PLIF scorer (`HeuristicPLIFScorer`) explicitly as **Experimental** (never trained ML or binding probability) and restored AutoDock Vina as the default engine when installed.
+
 ## [3.8.0] — 2026-12-22
 ### Added
 - **Unified Desktop UI Overhaul (`gmxstudio/gui/main_window.py`, `mol_viewer.py`, `views_setup.py`)**:
@@ -14,6 +23,9 @@ All notable changes to **gmxStudio** are documented in this file.
   - **3D Ramachandran Landscape Mapper**: Interactive `3D Landscape`, `2D Scatter`, and `2D Density` plots from `rama.xvg` or direct PDB dihedral calculation.
   - **SHAM & Multi-Format CV Merger**: Merge any two Collective Variable files (`.xvg`, `.csv`, `.txt`, `.dat`), run `gmx sham` dynamically on Linux or Windows, and inspect the resulting `.xpm` directly in the FEL Visualizer.
 - **Multi-Tab GROMACS File & Code Editor (`gmxstudio/gui/file_editor_view.py`)**: Syntax highlighting for `.mdp`, `.top`, `.itp`, `.gro`, `.ndx`, Python, Shell/SLURM, and `.log` files with line-number and saved/unsaved/bookmark gutter markers, Find & Replace, Go to Line, Toggle Comment, Duplicate Line, Word Wrap, Font Zoom, and bracket matching.
+- **Built-in `gmxDock-T` Internal-Coordinate Grid, 4D Ensemble, Covalent, 3D FFT & Neural Consensus Docking (`gmxstudio/core/ic_docking.py`, `docking.py`, `docking_view.py`)**:
+  - Vectorized 3D rolling-probe **Pocket Finder** (volume, buriedness, hydrophobic ratio, druggability, lining residues) and deliberate solvent/metal/cofactor preparation (`strip_all`, `keep_conserved` bridging waters $B \le 35\,\text{\AA}^2$, `keep_all`).
+  - Precomputed 5-channel 3D & 4D receptor potential grids (`vdw_heavy`, `vdw_h`, `elec`, `hbond`/metal coordination, `hydrophobic`), Tarjan ring-preserving internal-coordinate kinematic tree, BPMC + `L-BFGS-B` torsion-space global optimization, 18-feature 3D PLIF neural consensus rescoring, hitlist score cutoffs, Covalent Tether mode, Peptide mode, and 3D FFT Protein-Protein global docking.
 - **Pre-Parameterized Ligand `.zip` Bundle Import (`import_ligand_bundle_zip`)**: Safe zip-slip-checked import of SwissParam / CGenFF / CHARMM-GUI / ACPYPE `.zip` archives with automatic pure-Python `.pdb` → `.gro` conversion.
 - **Native Windows 10/11 Support & Fast PyInstaller Packaging**: Cross-platform Windows CPU/RAM/GPU telemetry (`hardware.py`), `gmx.exe` / Conda / MSYS2 discovery (`gromacs_env.py`), Windows managed venv (`dependency_manager.py`), PowerShell PyInstaller build script (`packaging/windows/build_windows.ps1`), Inno Setup `.exe` installer (`packaging/windows/gmxstudio.iss`), and automated GitHub Actions Windows x64 release workflow (`.github/workflows/windows_release.yml`).
 ### Fixed

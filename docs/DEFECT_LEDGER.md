@@ -1,4 +1,4 @@
-# gmxStudio 3.8.0 — Engineering Defect Ledger
+# gmxStudio 3.9.0 — Engineering Defect Ledger
 
 ## v3.6.0 Fixes (Addressing 3.4.0 Audit Findings)
 

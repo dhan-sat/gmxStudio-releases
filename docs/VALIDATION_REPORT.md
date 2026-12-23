@@ -1,4 +1,4 @@
-# gmxStudio 3.8.0 — Test & Validation Report
+# gmxStudio 3.9.0 — Test & Validation Report
 
 **Date:** 22 December 2026  
 **Host Environment:** Ubuntu 24.04 LTS / Debian GNU/Linux 12, Python 3.11–3.12, x86_64
@@ -28,6 +28,6 @@ Key verified test suites:
 - `tests/test_v380_studio_and_windows.py`: All 11 FEL `.xpm` visualization modes + statistics + `.csv`/`.txt`/`.npy` export, all 8 metric-specific 4-panel Graphical Dynamics multi-plots, 3D Ramachandran landscape mapper, SHAM multi-format CV merger, Multi-Tab GROMACS File Editor, top horizontal stage tab strip & side-by-side console split, pre-parameterized ligand `.zip` bundle import, and Windows cross-platform guards.
 
 ## 3. Packaging & Release Verification
-- **Linux Standalone Binary (`gmxstudio_3.8.0_amd64.deb`)**: Built via Nuitka `--standalone` on Ubuntu 24.04 (`Private Source -> Public Binary Release`), Ed25519-signed, and verified with `gmxstudio --version` and `gmxstudio --verify`.
-- **Windows x64 Standalone (`gmxStudio-3.8.0-win64-setup.exe` & `gmxStudio-3.8.0-win64-portable.zip`)**: Built via PyInstaller `--onedir --windowed` and Inno Setup 6 (`Windows x64 Standalone Binary Release (PyInstaller)`) with `SHA256SUMS-win64.txt`.
-- **RPM / AppImage / Flatpak**: Spec/manifest templates maintained at `3.8.0` (marked Experimental / Community-built).
+- **Linux Standalone Binary (`gmxstudio_3.9.0_amd64.deb`)**: Built via Nuitka `--standalone` on Ubuntu 24.04 (`Private Source -> Public Binary Release`), Ed25519-signed, and verified with `gmxstudio --version` and `gmxstudio --verify`.
+- **Windows x64 Standalone (`gmxStudio-3.9.0-win64-setup.exe` & `gmxStudio-3.9.0-win64-portable.zip`)**: Built via PyInstaller `--onedir --windowed` and Inno Setup 6 (`Windows x64 Standalone Binary Release (PyInstaller)`) with `SHA256SUMS-win64.txt`.
+- **RPM / AppImage / Flatpak**: Spec/manifest templates maintained at `3.9.0` (marked Experimental / Community-built).
