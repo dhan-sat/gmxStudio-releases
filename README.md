@@ -1,6 +1,6 @@
 # gmxStudio
 
-**GROMACS Studio & GUI — An Integrated Software Suite for Molecular Dynamics, Docking, and Structural Analysis**
+**An Integrated Software Suite for Molecular Dynamics, Docking, and Structural Analysis**
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25491136.svg)](https://doi.org/10.5281/zenodo.25491136)
 [![Version](https://img.shields.io/badge/Version-3.8.0-0D9488.svg)](CHANGELOG.md)
@@ -83,29 +83,53 @@
 ### 10. Reproducible Scientific Benchmarks, HPC Export & Cryptographic Integrity
 - **Scientific Benchmark Suite & Audit Guide**: `benchmarks/run_benchmarks.py` and `docs/SCIENTIFIC_AUDIT_GUIDE.md` provide protocol-level all-atom CLI equivalence checks, Martini 3 folded vs. IDP verification, heavy-atom redocking RMSD checks ($\le 2.0\text{ \AA}$), and hardware auto-tuning crossover audits.
 - **SLURM & PBS Script Generator**: Generates ready-to-submit cluster batch scripts with Martini 3-aware GPU flags (`-nb gpu -bonded gpu -update cpu` vs. `-nb gpu -pme gpu -bonded gpu`).
-- **Reproducible Provenance & Signed Releases**: Portable `project.json` (Schema v2) with relative paths, SHA-256 checksums, crash-resilient `JobManager` (`jobs.json`), full Reproducible Command Log, Ed25519-signed Linux Nuitka `.deb` packages (`gmxstudio --verify`), and automated Windows x64 PyInstaller `.exe` installer and portable `.zip` releases.
+- **Reproducible Provenance & Signed Releases**: Portable `project.json` (Schema v2) with relative paths, SHA-256 checksums, crash-resilient `JobManager` (`jobs.json`), full Reproducible Command Log, Ed25519-signed standalone Linux `.deb` packages (`gmxstudio --verify-integrity`), and automated Windows x64 PyInstaller `.exe` installer and portable `.zip` releases.
 
-## Quick Install
+## Download, Installation & Verification (v3.8.0)
+
+Download official release packages and checksums from **[GitHub Releases (v3.8.0)](https://github.com/dhan-sat/gmxStudio-releases/releases/tag/v3.8.0)** or the **[gmxStudio Project Page](https://dhan-sat.github.io/gmxStudio-releases/)**.
+
+Both standalone Linux and Windows distributions bundle **`PySide6`**, **`PyOpenGL`**, **`MDAnalysis`**, **`Biopython`**, **`psutil`**, and **`cryptography`** out of the box.
 
 ### Ubuntu / Debian Linux (`amd64`)
-Download the latest signed `.deb` from [GitHub Releases](https://github.com/dhan-sat/gmxStudio-releases/releases):
 
-```bash
-sudo apt-get update
-sudo apt-get install -y ./gmxstudio_3.8.0_amd64.deb
-gmxstudio --version
-gmxstudio
-```
+1. **GROMACS Prerequisite**: Keep your existing GROMACS installation (including custom GPU / Intel oneAPI SYCL / NVIDIA CUDA / AMD ROCm builds in `/usr/local/gromacs`—gmxStudio automatically prioritizes custom GPU builds over `/usr/bin/gmx` and keeps `gromacs` in Debian `Suggests:` so your engine is never overwritten). If GROMACS is not installed yet:
+   ```bash
+   sudo apt-get update && sudo apt-get install -y gromacs
+   ```
+2. **Download**: Download `gmxstudio_3.8.0_amd64.deb` and `SHA256SUMS.txt` from [GitHub Releases](https://github.com/dhan-sat/gmxStudio-releases/releases/tag/v3.8.0).
+3. **Verify, Install & Launch** (Open Babel, AutoDock Vina, and FFmpeg are installed automatically by `apt`):
+   ```bash
+   sha256sum -c SHA256SUMS.txt
+   sudo apt-get update
+   sudo apt-get install -y ./gmxstudio_3.8.0_amd64.deb
+   gmxstudio --version
+   gmxstudio --verify-integrity
+   gmxstudio
+   ```
 
-Verify package checksums and cryptographic integrity:
+### Windows 10 / 11 (`x64`)
 
-```bash
-sha256sum -c SHA256SUMS.txt
-gmxstudio --verify
-```
+1. **Download**: From [GitHub Releases](https://github.com/dhan-sat/gmxStudio-releases/releases/tag/v3.8.0), download either:
+   - **Installer**: `gmxStudio-3.8.0-win64-setup.exe` (recommended — adds Start Menu & optional Desktop shortcut), or
+   - **Portable ZIP**: `gmxStudio-3.8.0-win64-portable.zip` (extract anywhere, no admin rights required),
+   along with `SHA256SUMS-win64.txt`.
+2. **Verify Checksum (PowerShell)**:
+   ```powershell
+   Get-FileHash .\gmxStudio-3.8.0-win64-setup.exe -Algorithm SHA256
+   Get-Content .\SHA256SUMS-win64.txt
+   ```
+3. **Install & Launch**: Run `gmxStudio-3.8.0-win64-setup.exe` (or extract the portable ZIP and launch `gmxStudio.exe`). On first launch, the **Startup Dependency Manager** detects native Windows, Conda, or WSL GROMACS installations and helps configure optional backends (`martinize2`, AutoDock Vina, Open Babel).
 
-### Windows 10 / 11 (`win64`)
-Download either the installer (`gmxStudio-3.8.0-win64-setup.exe`) or the portable archive (`gmxStudio-3.8.0-win64-portable.zip`) from [GitHub Releases](https://github.com/dhan-sat/gmxStudio-releases/releases), verify against `SHA256SUMS-win64.txt`, and launch `gmxStudio.exe`.
+## Step-by-Step Usage Guide
+
+1. **Check Your Engine (`Settings`)**: Confirm your detected GROMACS executable (or browse to a custom `gmx` binary), select your preferred hardware mode (**Auto**, **Force GPU**, or **Force CPU**), and toggle Light/Dark theme.
+2. **Start a Workspace (`New Simulation`)**: Choose a project directory and name, then select **All-Atom** (`AMBER`, `CHARMM`, `GROMOS`, `OPLS-AA`) or **Martini 3 Coarse-Grained MD**.
+3. **Load or Fetch Structures (`Structure & Ligands`)**: Search **RCSB PDB**, **AlphaFold DB**, or **PubChem 3D** directly, or import local `.pdb`, `.gro`, `.cif`, or pre-parameterized ligand `.zip` bundles (SwissParam, CGenFF, CHARMM-GUI, ACPYPE) and run one-click structure cleaning.
+4. **Optional Docking (`Molecular Docking`)**: Prepare receptor and ligand(s) with Open Babel Gasteiger charges, auto-detect the binding pocket, run **AutoDock Vina / GNINA / Smina**, inspect ranked `kcal/mol` poses in 3D, and hand the top complex directly to GROMACS MD.
+5. **Run Autonomous MD (`Batch Pipeline`)**: Enter target durations directly in `ps`, `ns`, or `µs` (exact `nsteps` and write strides are computed automatically) and run `Topology → Box → Solvate → Ions → EM → NVT → NPT → Production MD` hands-free while monitoring live CPU/RAM/GPU telemetry.
+6. **Inspect in 3D (`3D Viewer (OpenGL)`)**: Load `prod.gro` + `prod.xtc`/`.trr` (plays via bundled `MDAnalysis` or automatic `gmx trjconv` fallback), browse protein chains, ligands, ions (`ION`), and solvent (`W`), measure atom distances (Å), align backbones, and export MP4 trajectory movies.
+7. **Analyze & Plot (`Trajectory Analysis`, `Aggregation & IDP`, `Dynamics & FEL Studio`)**: Run automated 3-stage PBC unwrapping and 44 metrics (JSON/CSV + PNG), multi-replica Aggregation & IDP convergence, 11-mode `.xpm` Free Energy Landscapes, 3D Ramachandran maps, and 300/600 DPI publication-ready exports.
 
 ## Academic Citation
 

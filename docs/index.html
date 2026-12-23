@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>gmxStudio (GROMACS Studio &amp; GUI) — Windows &amp; Linux MD Sim, Docking, Martini 3 &amp; FEL Suite</title>
   <meta name="description" content="gmxStudio (GROMACS Studio &amp; GUI) is a cross-platform desktop suite for Windows 10/11 and Ubuntu/Debian Linux for all-atom &amp; Martini 3 MD Sim, AutoDock Vina/GNINA/Smina docking, OpenGL 3D molecular visualization, 11-mode Free Energy Landscape (FEL) plotting, and 44-metric trajectory analysis.">
-  <meta name="keywords" content="gmxStudio, GROMACS Studio, GROMACS GUI, GROMACS GUI Windows, GROMACS GUI Linux, MD Sim, MD Simulation GUI, Molecular Dynamics Software, Martini 3, coarse-grained molecular dynamics, AutoDock Vina, GNINA, Smina, Free Energy Landscape, FEL visualizer, Ramachandran 3D, OpenSYCL, Intel Arc GPU, CUDA, ROCm, computational biophysics, protein aggregation, IDP analysis, Ubuntu, Windows 11">
+  <meta name="keywords" content="gmxStudio, GROMACS GUI, Martini 3, coarse-grained molecular dynamics, AutoDock Vina, GNINA, Smina, OpenSYCL, Intel Arc GPU, CUDA, ROCm, computational biophysics, Linux molecular dynamics software suite, protein aggregation, IDP analysis">
   <meta name="author" content="Dhananjay Sateesh">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://dhan-sat.github.io/gmxStudio-releases/">
@@ -15,12 +15,12 @@
   <!-- Open Graph / Social -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://dhan-sat.github.io/gmxStudio-releases/">
-  <meta property="og:title" content="gmxStudio (GROMACS Studio &amp; GUI) — Windows &amp; Linux MD Sim, Docking, Martini 3 &amp; FEL Suite">
-  <meta property="og:description" content="gmxStudio (GROMACS Studio &amp; GUI) is a cross-platform desktop suite for Windows 10/11 and Ubuntu/Debian Linux for all-atom &amp; Martini 3 MD Sim, AutoDock Vina/GNINA/Smina docking, OpenGL 3D molecular visualization, 11-mode Free Energy Landscape (FEL) plotting, and 44-metric trajectory analysis.">
+  <meta property="og:title" content="gmxStudio: An Integrated Software Suite for Molecular Dynamics, Docking, and Structural Analysis">
+  <meta property="og:description" content="Cross-platform (Linux & Windows) software suite for all-atom &amp; Martini 3 GROMACS MD, AutoDock Vina/GNINA/Smina docking, OpenGL 3D visualization, OpenSYCL/CUDA/ROCm GPU auto-tuning, and 44-metric trajectory analysis.">
   <meta property="og:image" content="https://dhan-sat.github.io/gmxStudio-releases/screenshots/05_batch_pipeline.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="gmxStudio (GROMACS Studio &amp; GUI) — Windows &amp; Linux MD Sim, Docking, Martini 3 &amp; FEL Suite">
-  <meta name="twitter:description" content="gmxStudio (GROMACS Studio &amp; GUI) is a cross-platform desktop suite for Windows 10/11 and Ubuntu/Debian Linux for all-atom &amp; Martini 3 MD Sim, AutoDock Vina/GNINA/Smina docking, OpenGL 3D molecular visualization, 11-mode Free Energy Landscape (FEL) plotting, and 44-metric trajectory analysis.">
+  <meta name="twitter:title" content="gmxStudio: An Integrated Software Suite for Molecular Dynamics, Docking, and Structural Analysis">
+  <meta name="twitter:description" content="End-to-end GROMACS all-atom &amp; Martini 3 CGMD, docking, OpenGL 3D viewer, and 44-metric trajectory analysis on Linux.">
   <meta name="twitter:image" content="https://dhan-sat.github.io/gmxStudio-releases/screenshots/05_batch_pipeline.jpg">
 
   <!-- Scholarly Citation Metadata -->
@@ -37,11 +37,11 @@
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "gmxStudio",
-    "alternateName": ["GROMACS Studio", "GROMACS GUI", "gmxStudio: An Integrated Software Suite for Molecular Dynamics, Docking, and Structural Analysis"],
+    "alternateName": "gmxStudio: An Integrated Software Suite for Molecular Dynamics, Docking, and Structural Analysis",
     "softwareVersion": "3.8.0",
     "applicationCategory": "ScienceApplication",
-    "operatingSystem": "Windows 10, Windows 11, Ubuntu Linux, Debian Linux",
-    "description": "Cross-platform GROMACS GUI for Windows and Linux for all-atom and Martini 3 MD simulations, AutoDock Vina/GNINA/Smina docking, OpenGL 3D visualization, 11-mode Free Energy Landscape plotting, and 44-metric trajectory analysis.",
+    "operatingSystem": "Ubuntu/Debian Linux, Windows 10/11",
+    "description": "An integrated Linux software suite for all-atom and Martini 3 coarse-grained GROMACS molecular dynamics, AutoDock Vina/GNINA/Smina docking, depth-buffered OpenGL 3D visualization, 44-metric trajectory analysis, and protein aggregation/IDP convergence analysis.",
     "url": "https://dhan-sat.github.io/gmxStudio-releases/",
     "downloadUrl": "https://github.com/dhan-sat/gmxStudio-releases/releases/download/v3.8.0/gmxstudio_3.8.0_amd64.deb",
     "screenshot": "https://dhan-sat.github.io/gmxStudio-releases/screenshots/05_batch_pipeline.jpg",
@@ -449,7 +449,8 @@
       <nav class="nav-links" aria-label="Main navigation">
         <a href="#features">Features</a>
         <a href="#gallery">Gallery</a>
-        <a href="#install">Install</a>
+        <a href="#install">Download &amp; Install</a>
+          <a href="#quickstart">Quick Start</a>
         <a href="#citation">Citation</a>
         <a href="https://doi.org/10.5281/zenodo.25491136" target="_blank" rel="noopener">Zenodo DOI</a>
         <a class="nav-cta" href="https://github.com/dhan-sat/gmxStudio-releases/releases" target="_blank" rel="noopener">Download v3.8.0</a>
@@ -492,7 +493,7 @@
           </div>
           <div class="stat-card">
             <div class="stat-val">Ed25519 Signed</div>
-            <div class="stat-label">Standalone Nuitka .deb with SHA-256 verification</div>
+            <div class="stat-label">Linux .deb &amp; Windows .exe/.zip with SHA-256 &amp; Ed25519</div>
           </div>
         </div>
       </div>
@@ -583,35 +584,77 @@
     <section id="install">
       <div class="container">
         <div class="section-head">
-          <h2>Quick Install (Ubuntu / Debian Linux)</h2>
-          <p>Download the latest Ed25519-signed <code>.deb</code> package and <code>SHA256SUMS.txt</code> from <a href="https://github.com/dhan-sat/gmxStudio-releases/releases" target="_blank" rel="noopener">GitHub Releases</a>.</p>
+          <h2>Download &amp; Install (v3.8.0)</h2>
+          <p>Download official builds and SHA-256 checksums from <a href="https://github.com/dhan-sat/gmxStudio-releases/releases/tag/v3.8.0" target="_blank" rel="noopener">GitHub Releases (v3.8.0)</a>. Both Linux and Windows standalone packages bundle <code>PySide6</code>, <code>PyOpenGL</code>, <code>MDAnalysis</code>, <code>Biopython</code>, <code>psutil</code>, and <code>cryptography</code>.</p>
         </div>
-        <div class="two-col">
+
+        <div class="two-col" style="margin-bottom: 24px;">
           <div class="card">
-            <h3>1. Install &amp; Launch</h3>
-            <p>Installs the standalone desktop application and launches the startup scientific backend preflight manager.</p>
+            <h3>Ubuntu / Debian Linux (amd64)</h3>
+            <p><strong>1. Prerequisites:</strong> Keep your existing GROMACS installation (including custom GPU/oneAPI/CUDA/ROCm builds under <code>/usr/local/gromacs</code> &mdash; gmxStudio prioritizes custom GPU builds over <code>/usr/bin/gmx</code> and never overwrites them). If GROMACS is not installed yet, run <code>sudo apt-get install -y gromacs</code>.</p>
+            <p style="margin-top: 10px;"><strong>2. Download &amp; Verify Checksum:</strong> Download <code>gmxstudio_3.8.0_amd64.deb</code> and <code>SHA256SUMS.txt</code> into the same folder, then verify and install (Open Babel, AutoDock Vina, and FFmpeg are pulled automatically by <code>apt</code>):</p>
             <div class="code-wrap">
-              <button class="copy-btn" type="button" data-copy="sudo apt-get update&#10;sudo apt-get install -y ./gmxstudio_3.8.0_amd64.deb&#10;gmxstudio --version&#10;gmxstudio">Copy</button>
-<pre>sudo apt-get update
+              <button class="copy-btn" type="button" data-copy="sha256sum -c SHA256SUMS.txt&#10;sudo apt-get update&#10;sudo apt-get install -y ./gmxstudio_3.8.0_amd64.deb&#10;gmxstudio --version&#10;gmxstudio --verify-integrity&#10;gmxstudio">Copy</button>
+<pre>sha256sum -c SHA256SUMS.txt
+sudo apt-get update
 sudo apt-get install -y ./gmxstudio_3.8.0_amd64.deb
 gmxstudio --version
+gmxstudio --verify-integrity
 gmxstudio</pre>
             </div>
           </div>
+
           <div class="card">
-            <h3>2. Verify Checksum &amp; Signature</h3>
-            <p>Confirm package integrity against the published SHA-256 digest and embedded Ed25519 author signature.</p>
+            <h3>Windows 10 / 11 (x64)</h3>
+            <p><strong>1. Choose Your Package:</strong> Download either the guided installer <code>gmxStudio-3.8.0-win64-setup.exe</code> or the no-install portable archive <code>gmxStudio-3.8.0-win64-portable.zip</code> along with <code>SHA256SUMS-win64.txt</code>.</p>
+            <p style="margin-top: 10px;"><strong>2. Verify &amp; Launch (PowerShell):</strong> Confirm the SHA-256 hash matches <code>SHA256SUMS-win64.txt</code>, run the installer (or extract the portable ZIP), and launch <code>gmxStudio.exe</code>. On first launch, the Startup Dependency Manager detects native/Conda/WSL GROMACS and configures optional tools.</p>
             <div class="code-wrap">
-              <button class="copy-btn" type="button" data-copy="sha256sum -c SHA256SUMS.txt&#10;gmxstudio --verify">Copy</button>
-<pre>sha256sum -c SHA256SUMS.txt
-gmxstudio --verify</pre>
+              <button class="copy-btn" type="button" data-copy="Get-FileHash .\gmxStudio-3.8.0-win64-setup.exe -Algorithm SHA256&#10;Get-Content .\SHA256SUMS-win64.txt&#10;.\gmxStudio-3.8.0-win64-setup.exe">Copy</button>
+<pre>Get-FileHash .\gmxStudio-3.8.0-win64-setup.exe -Algorithm SHA256
+Get-Content .\SHA256SUMS-win64.txt
+.\gmxStudio-3.8.0-win64-setup.exe</pre>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="citation" class="alt">
+    <section id="quickstart" class="alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>How to Use gmxStudio (Quick Start)</h2>
+          <p>Go from a PDB ID or local structure to a completed MD simulation, 3D trajectory inspection, and publication-ready plots in six guided steps.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="card">
+            <h3>Step 1: Verify Engine &amp; Create Project</h3>
+            <p>Open <strong>Settings</strong> to confirm your active GROMACS binary (you can also set a custom <code>gmx</code> path manually) and hardware mode (<strong>Auto</strong>, <strong>Force GPU</strong>, or <strong>Force CPU</strong>). Then open <strong>New Simulation</strong>, choose a workspace folder, and select <strong>All-Atom</strong> or <strong>Martini 3 CGMD</strong>.</p>
+          </article>
+          <article class="card">
+            <h3>Step 2: Fetch or Import Structures</h3>
+            <p>In <strong>Structure &amp; Ligands</strong>, search <strong>RCSB PDB</strong>, <strong>AlphaFold DB</strong>, or <strong>PubChem 3D</strong> directly, or import local <code>.pdb</code>, <code>.gro</code>, <code>.cif</code>, or pre-parameterized ligand <code>.zip</code> bundles (SwissParam, CGenFF, CHARMM-GUI, ACPYPE). Run one-click structure cleaning to fix missing chains or alternate locations.</p>
+          </article>
+          <article class="card">
+            <h3>Step 3: Optional Molecular Docking</h3>
+            <p>Open <strong>Molecular Docking</strong> to prepare receptor and ligand(s) with Open Babel Gasteiger charges, auto-detect the binding pocket, run <strong>AutoDock Vina</strong>, <strong>GNINA</strong>, or <strong>Smina</strong>, inspect ranked <code>kcal/mol</code> poses in 3D, and send the top complex straight into GROMACS.</p>
+          </article>
+          <article class="card">
+            <h3>Step 4: Run Autonomous Batch Pipeline</h3>
+            <p>In <strong>Batch Pipeline</strong>, enter your NVT, NPT, and Production durations directly in <code>ps</code>, <code>ns</code>, or <code>&micro;s</code> (gmxStudio computes exact <code>nsteps</code> and write strides automatically). Click <strong>Run</strong> to execute <code>Topology &rarr; Box &rarr; Solvate &rarr; Ions &rarr; EM &rarr; NVT &rarr; NPT &rarr; Production</code> with live CPU/RAM/GPU telemetry.</p>
+          </article>
+          <article class="card">
+            <h3>Step 5: Inspect Trajectories in 3D</h3>
+            <p>Open <strong>3D Viewer (OpenGL)</strong> and load <code>prod.gro</code> + <code>prod.xtc</code> or <code>.trr</code> (plays via bundled <code>MDAnalysis</code> or automatic <code>gmx trjconv</code> fallback). Toggle protein cartoons, ligands, ions (<code>ION</code>), and solvent (<code>W</code>), measure atom distances in &Aring;, scrub frames, or export MP4 movies.</p>
+          </article>
+          <article class="card">
+            <h3>Step 6: Analyze, Plot &amp; Export</h3>
+            <p>Use <strong>Trajectory Analysis</strong> for automatic 3-stage PBC unwrapping and 44 metrics (JSON/CSV + PNG), <strong>Aggregation &amp; IDP</strong> for multi-replica convergence and interface hotspots, and <strong>Dynamics &amp; FEL Studio</strong> for 11-mode <code>.xpm</code> Free Energy Landscapes and 300/600 DPI SVG/PDF/PNG figures.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="citation">
       <div class="container">
         <div class="section-head">
           <h2>Academic Citation</h2>
