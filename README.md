@@ -8,7 +8,7 @@
 [![Engine: GROMACS](https://img.shields.io/badge/Engine-GROMACS%202022--2026-2563EB.svg)](https://www.gromacs.org/)
 [![License: Proprietary Academic](https://img.shields.io/badge/License-Free%20for%20Academic%20Research-1D4ED8.svg)](LICENSE)
 
-**gmxStudio** is a cross-platform desktop software suite (`PySide6` / `PyOpenGL`) for **Ubuntu/Debian Linux** and **Windows 10/11** that unifies end-to-end **GROMACS** all-atom and **Martini 3** coarse-grained molecular dynamics, **gmxDock-T** (built-in internal-coordinate grid, 4D ensemble, covalent, 3D FFT & experimental heuristic PLIF) and **AutoDock Vina / GNINA / Smina** molecular docking, sequence and chemistry modeling, high-contrast depth-buffered **OpenGL 3D molecular visualization**, **44-metric automated trajectory analysis**, an **11-mode Free Energy Landscape (FEL) & Graphical Dynamics Studio**, a **Multi-Tab GROMACS File & Code Editor**, live **CPU / RAM / Disk / Intel XPU / NVIDIA / AMD GPU** telemetry, and **SLURM / PBS HPC** script export inside a single reproducible workspace.
+**gmxStudio** is a cross-platform desktop software suite (`PySide6` / `PyOpenGL`) for **Ubuntu/Debian Linux**, **CentOS / RHEL / Rocky / AlmaLinux / Fedora**, and **Windows 10/11** that unifies end-to-end **GROMACS** all-atom and **Martini 3** coarse-grained molecular dynamics, **gmxDock-T** (built-in internal-coordinate grid, 4D ensemble, covalent, 3D FFT & experimental heuristic PLIF) and **AutoDock Vina / GNINA / Smina** molecular docking, sequence and chemistry modeling, high-contrast depth-buffered **OpenGL 3D molecular visualization**, **44-metric automated trajectory analysis**, an **11-mode Free Energy Landscape (FEL) & Graphical Dynamics Studio**, a **Multi-Tab GROMACS File & Code Editor**, live **CPU / RAM / Disk / Intel XPU / NVIDIA / AMD GPU** telemetry, and **SLURM / PBS HPC** script export inside a single reproducible workspace.
 
 ## Interface Gallery (v3.9.0 Native Dockable Workbench)
 
@@ -35,7 +35,7 @@
 ### 1. Native `QDockWidget` Dynamic Workbench & Live Telemetry Dashboard
 - **All 18 Modules Fully Dockable**: Every module, the Navigation sidebar, Execution Console, and Project Inspector is a native `QDockWidget` (`AllowNestedDocks | AllowTabbedDocks | GroupedDragging`) supporting drag-to-float, side-by-side and top-to-bottom splitting, tabifying, live resizing, and safe close (closing a floating module re-docks it cleanly without stopping running jobs).
 - **Live Dock State & Layout Persistence**: Each module title bar shows its live `Docked`, `Tabbed`, or `Floating` state alongside quick `Split` and `Float`/`Re-Dock` buttons, with workspace presets and multi-monitor layout save/restore (`~/.config/gmxstudio/layouts.json`).
-- **Live Status Header & Module Grid**: Real-time clock/date pill, live CPU / RAM / Storage free-space badges, hardware accelerator readout, and one-click module launcher cards in Dark and Light themes.
+- **Project & Session Hub**: Quick-load dropzone for `.pdb`/`.gro`/`.tpr`/`.xtc` files, Recent Sessions and Active/Queued GROMACS Jobs tables, live CPU / RAM / Storage / GPU telemetry, collapsible navigation rail, and neutral Dark and Light themes.
 
 ### 2. All-Atom & Martini 3 Coarse-Grained MD Pipeline
 - **Autonomous Batch Pipeline & Manual Step-by-Step Control**: Enter target durations directly in **`ps`, `ns`, or `µs`**—gmxStudio automatically computes exact `nsteps` and balanced trajectory/energy write strides from the active timestep (`0.002 ps` all-atom / `0.02 ps` Martini 3) and executes `Topology → Box → Solvate → Ions → EM → NVT → NPT → Production MD` hands-free (`-maxwarn 0`).
@@ -116,6 +116,20 @@ Both standalone Linux and Windows distributions bundle **`PySide6`**, **`PyOpenG
    gmxstudio --verify-integrity
    gmxstudio
    ```
+
+### CentOS / RHEL / Rocky Linux / AlmaLinux / Fedora (`.rpm`)
+
+1. **Download**: Download `gmxstudio-3.9.0-1.noarch.rpm` and `SHA256SUMS.txt` from [GitHub Releases](https://github.com/dhan-sat/gmxStudio-releases/releases/tag/v3.9.0).
+2. **Verify, Install & Launch** (uses Python-version-neutral `/usr/share/gmxstudio` and weak `Recommends:` dependencies so installation never fails on minimal CentOS/RHEL repos without EPEL):
+   ```bash
+   sha256sum -c --ignore-missing SHA256SUMS.txt
+   sudo dnf install -y ./gmxstudio-3.9.0-1.noarch.rpm
+   # On CentOS 7 / legacy yum systems:
+   # sudo yum localinstall -y ./gmxstudio-3.9.0-1.noarch.rpm
+   gmxstudio --version
+   gmxstudio
+   ```
+   Optional scientific backends (`gromacs`, `openbabel`, `autodock-vina`, `dssp`, `ffmpeg`) can be installed with 1 click inside the **Startup Dependency Manager**, which uses `dnf`/`yum` and automatically falls back to gmxStudio's self-managed user-space `micromamba` environment when packages are absent from base CentOS repos.
 
 ### Windows 10 / 11 (`x64`)
 

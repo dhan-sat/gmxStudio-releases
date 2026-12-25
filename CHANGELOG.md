@@ -2,7 +2,11 @@
 
 All notable changes to **gmxStudio** are documented in this file.
 
-## [3.9.0] — 2026-12-23
+## [3.9.0] — 2026-12-25
+### Fixed
+- Resolved UI layout, theme contrast, window title duplication, and exit/system-tray confirmation issues during active simulations.
+- Fixed Windows multi-resolution icon packaging and cross-platform dependency installation across `.deb`, `.rpm`, and Windows installers.
+- Fixed Python 3.14 raw-string escape warning in dependency manager and hardened runtime/licensing integrity checks.
 ### Added
 - **Shared Contracts, Backend Adapters & Live Capability Registry (`gmxstudio/core/contracts.py`, `core/backends/`, `core/registry.py`)**: Typed `BackendAdapter` protocol, `EvidenceTier`, `ValidationReport`, `ArtifactManifest`, `ProvenanceRecord`, live probes for GROMACS/Vina/Open Babel and optional tools/packages, and auto-generated `docs/CAPABILITY_MATRIX.md`.
 - **Additive Project Schema v3 (`gmxstudio/core/project.py`)**: Backward-compatible migration from Schema v1/v2 with automatic `project.v2.bak.json` backup, SHA-256 `artifact_manifests`, `provenance_dag`, and `verify_checksums()`.
