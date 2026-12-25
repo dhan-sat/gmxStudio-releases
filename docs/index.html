@@ -29,7 +29,7 @@
   <meta name="citation_public_url" content="https://doi.org/10.5281/zenodo.25491136">
   <meta name="citation_abstract_html_url" content="https://dhan-sat.github.io/gmxStudio-releases/">
 
-  <!-- Structured Data (Schema.org SoftwareApplication) -->
+  <!-- Structured Data (Schema.org SoftwareApplication, WebSite, BreadcrumbList, FAQPage) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -37,7 +37,9 @@
     "name": "gmxStudio",
     "alternateName": "gmxStudio: An Integrated Software Suite for Molecular Dynamics, Docking, and Structural Analysis",
     "softwareVersion": "3.9.0",
-    "applicationCategory": "ScienceApplication",
+    "datePublished": "2026-12-25",
+    "applicationCategory": "EducationalApplication",
+    "applicationSubCategory": "Molecular Dynamics & Structural Bioinformatics",
     "operatingSystem": "Ubuntu/Debian Linux, Fedora/RHEL/Rocky Linux, Windows 10/11",
     "description": "An integrated desktop software suite for all-atom and Martini 3 coarse-grained GROMACS molecular dynamics, gmxDock-T and AutoDock Vina/GNINA/Smina docking, depth-buffered OpenGL 3D visualization, 44-metric trajectory analysis, and protein aggregation/IDP convergence analysis.",
     "url": "https://dhan-sat.github.io/gmxStudio-releases/",
@@ -59,8 +61,78 @@
       "@type": "Offer",
       "price": "0",
       "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
       "description": "Free for Academic and Non-Commercial Research"
     }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "gmxStudio",
+    "alternateName": "GROMACS Studio & GUI",
+    "url": "https://dhan-sat.github.io/gmxStudio-releases/"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "gmxStudio",
+        "item": "https://dhan-sat.github.io/gmxStudio-releases/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "v3.9.0 Releases (Linux & Windows)",
+        "item": "https://github.com/dhan-sat/gmxStudio-releases/releases/tag/v3.9.0"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is gmxStudio free for academic and university research?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. gmxStudio is free for academic and non-commercial research on Ubuntu/Debian Linux, Fedora/RHEL/Rocky Linux, and Windows 10/11, with zero manual license activation steps."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which GROMACS versions, force fields, and GPUs does gmxStudio support?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "gmxStudio supports GROMACS 2022 through 2026 across all-atom force fields (AMBER, CHARMM36, GROMOS54a7, OPLS-AA) and Martini 3 coarse-grained MD, with automatic hardware tuning for Intel Arc OpenSYCL (oneAPI DPC++), NVIDIA CUDA, and AMD ROCm GPUs."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does gmxStudio support molecular docking and protein aggregation analysis?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. gmxStudio integrates AutoDock Vina, GNINA, Smina, and built-in gmxDock-T (4D ensemble, covalent, and 3D FFT docking) alongside a dedicated Aggregation and IDP Workbench for multi-replica convergence, intermolecular H-bonds, beta-sheet evolution, and 11-mode Free Energy Landscapes."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I install and verify gmxStudio on Linux or Windows?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Download the signed standalone .deb (Ubuntu/Debian), .rpm (Fedora/RHEL/Rocky), or .exe/.zip (Windows 10/11) from the v3.9.0 GitHub Releases page. On Linux, run gmxstudio --verify-integrity after installation to verify the Ed25519 release signature."
+        }
+      }
+    ]
   }
   </script>
 
@@ -1007,6 +1079,34 @@ Get-FileHash .\gmxStudio-3.9.0-win64-setup.exe -Algorithm SHA256
             <div class="step-num">STEP 06</div>
             <h3>Analyze, Plot &amp; Export</h3>
             <p>Run 44 trajectory metrics, Aggregation &amp; IDP convergence, block-bootstrap WHAM PMFs, and 11-mode Free Energy Landscapes at 300/600 DPI.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="band alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">Common Questions</span>
+          <h2>Frequently Asked Questions</h2>
+          <p>Quick answers on licensing, GROMACS &amp; GPU compatibility, docking, and signed installations.</p>
+        </div>
+        <div class="two-col">
+          <article class="spotlight-card reveal">
+            <h3>Is gmxStudio free for academic and university research?</h3>
+            <p>Yes. gmxStudio is free for academic and non-commercial research on Ubuntu/Debian Linux, Fedora/RHEL/Rocky Linux, and Windows 10/11, with zero manual license activation steps.</p>
+          </article>
+          <article class="spotlight-card reveal">
+            <h3>Which GROMACS versions, force fields, and GPUs does gmxStudio support?</h3>
+            <p>gmxStudio supports GROMACS 2022 through 2026 across all-atom force fields (AMBER, CHARMM36, GROMOS54a7, OPLS-AA) and Martini 3 coarse-grained MD, with automatic hardware tuning for Intel Arc OpenSYCL (oneAPI DPC++), NVIDIA CUDA, and AMD ROCm GPUs.</p>
+          </article>
+          <article class="spotlight-card reveal">
+            <h3>Does gmxStudio support molecular docking and protein aggregation analysis?</h3>
+            <p>Yes. gmxStudio integrates AutoDock Vina, GNINA, Smina, and built-in gmxDock-T (4D ensemble, covalent, and 3D FFT docking) alongside a dedicated Aggregation and IDP Workbench for multi-replica convergence, intermolecular H-bonds, &beta;-sheet evolution, and 11-mode Free Energy Landscapes.</p>
+          </article>
+          <article class="spotlight-card reveal">
+            <h3>How do I install and verify gmxStudio on Linux or Windows?</h3>
+            <p>Download the signed standalone <code>.deb</code> (Ubuntu/Debian), <code>.rpm</code> (Fedora/RHEL/Rocky), or <code>.exe</code>/<code>.zip</code> (Windows 10/11) from the v3.9.0 GitHub Releases page. On Linux, run <code>gmxstudio --verify-integrity</code> after installation to verify the Ed25519 release signature.</p>
           </article>
         </div>
       </div>
