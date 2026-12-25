@@ -24,7 +24,7 @@
   <!-- Scholarly Citation Metadata -->
   <meta name="citation_title" content="gmxStudio: An Integrated Software Suite for Molecular Dynamics, Docking, and Structural Analysis">
   <meta name="citation_author" content="Sateesh, Dhananjay">
-  <meta name="citation_publication_date" content="2026/12/24">
+  <meta name="citation_publication_date" content="2026/12/25">
   <meta name="citation_doi" content="10.5281/zenodo.25491136">
   <meta name="citation_public_url" content="https://doi.org/10.5281/zenodo.25491136">
   <meta name="citation_abstract_html_url" content="https://dhan-sat.github.io/gmxStudio-releases/">
@@ -38,10 +38,10 @@
     "alternateName": "gmxStudio: An Integrated Software Suite for Molecular Dynamics, Docking, and Structural Analysis",
     "softwareVersion": "3.9.0",
     "applicationCategory": "ScienceApplication",
-    "operatingSystem": "Ubuntu/Debian Linux, CentOS/RHEL/Rocky/AlmaLinux/Fedora Linux, Windows 10/11",
+    "operatingSystem": "Ubuntu/Debian Linux, Fedora/RHEL/Rocky Linux, Windows 10/11",
     "description": "An integrated desktop software suite for all-atom and Martini 3 coarse-grained GROMACS molecular dynamics, gmxDock-T and AutoDock Vina/GNINA/Smina docking, depth-buffered OpenGL 3D visualization, 44-metric trajectory analysis, and protein aggregation/IDP convergence analysis.",
     "url": "https://dhan-sat.github.io/gmxStudio-releases/",
-    "downloadUrl": "https://github.com/dhan-sat/gmxStudio-releases/releases/download/v3.9.0/gmxstudio_3.9.0_all.deb",
+    "downloadUrl": "https://github.com/dhan-sat/gmxStudio-releases/releases/download/v3.9.0/gmxstudio_3.9.0_amd64.deb",
     "screenshot": "https://dhan-sat.github.io/gmxStudio-releases/screenshots/00_workbench_showcase.png",
     "identifier": "https://doi.org/10.5281/zenodo.25491136",
     "isAccessibleForFree": true,
@@ -744,7 +744,7 @@
         <div class="pill-row">
           <span class="shiny-pill accent">v3.9.0 Native QDockWidget Workbench</span>
           <span class="shiny-pill">DOI: 10.5281/zenodo.25491136</span>
-          <span class="shiny-pill">Ubuntu / Debian (.deb) &amp; Windows 10/11 (.exe)</span>
+          <span class="shiny-pill">Linux (.deb &amp; .rpm) &amp; Windows 10/11 (.exe)</span>
           <span class="shiny-pill">Free for Academic Research</span>
         </div>
 
@@ -765,8 +765,8 @@
         </div>
 
         <div class="hero-stage">
-          <div class="tilted-frame" id="hero-tilt" data-full="screenshots/00_workbench_showcase.png">
-            <img src="screenshots/00_workbench_showcase.png" alt="gmxStudio v3.9.0 Native QDockWidget Workbench Showcase">
+          <div class="tilted-frame" id="hero-tilt" data-full="https://dhan-sat.github.io/gmxStudio-releases/screenshots/00_workbench_showcase.png">
+            <img src="https://dhan-sat.github.io/gmxStudio-releases/screenshots/00_workbench_showcase.png" alt="gmxStudio v3.9.0 Native QDockWidget Workbench Showcase">
             <div class="stage-caption">
               <span><strong>v3.9.0 Live Desktop Capture</strong> &middot; Dashboard Dark, Live Alchemical FEP, Side-by-Side Split Docks &amp; Tabified Group</span>
               <span>Click to inspect full resolution</span>
@@ -784,7 +784,7 @@
             <div class="stat-label">44 trajectory metrics + Aggregation, IDP &amp; 11-mode FEL Studio</div>
           </div>
           <div class="spotlight-card stat-card">
-            <div class="stat-val" data-count="108" data-suffix=" Tests">108 Tests</div>
+            <div class="stat-val" data-count="126" data-suffix=" Tests">126 Tests</div>
             <div class="stat-label">Offline-safe automated verification + SHA-256 &amp; SBOM provenance</div>
           </div>
           <div class="spotlight-card stat-card">
@@ -830,8 +830,8 @@
         <div class="feature-grid">
           <article class="spotlight-card span-2 reveal">
             <span class="card-tag">v3.9.0 WORKBENCH</span>
-            <h3>Native QDockWidget Dynamic Workspace</h3>
-            <p>All 18 modules, the Navigation rail, Execution Console, and Project Inspector are native <code>QDockWidget</code> panels. Drag any module to float onto a second monitor, snap side-by-side or top-to-bottom, tabify into groups with live <code>Docked</code> / <code>Tabbed</code> / <code>Floating</code> badges, and restore layouts safely across monitor changes.</p>
+            <h3>Native QDockWidget Workspace &amp; Interactive Tutorials</h3>
+            <p>All 18 modules, the collapsible Navigation rail, bottom-default Execution Console, and Project Inspector are native <code>QDockWidget</code> panels with full manual rearrangement (float, split, tabify, and <code>Ctrl+Shift+R</code> reset). Built-in interactive tutorials (<code>F1</code>) guide first-time users and upgrades across Aggregation &amp; IDP, Docking, FEL/SHAM, and HPC.</p>
           </article>
           <article class="spotlight-card span-2 reveal">
             <span class="card-tag">AUTONOMOUS MD</span>
@@ -865,8 +865,8 @@
           </article>
           <article class="spotlight-card span-2 reveal">
             <span class="card-tag">ZERO-FRICTION SETUP</span>
-            <h3>1-Click Cross-Platform Dependency Auto-Installer</h3>
-            <p>Automatically provisions missing scientific backends (AutoDock Vina, Open Babel, FFmpeg, DSSP, GROMACS, and Python packages) on both Windows and Linux via official binaries and self-bootstrapped portable <code>micromamba</code> with SHA-256 workflow fingerprinting and Schema v3 provenance.</p>
+            <h3>Signed Standalone Binaries &amp; 1-Click Backend Setup</h3>
+            <p>Distributed as Ed25519-signed standalone binaries for Ubuntu/Debian (<code>.deb</code>), Fedora/RHEL/Rocky (<code>.rpm</code>), and Windows (<code>.exe</code> / portable <code>.zip</code>) with <code>--verify-integrity</code> verification and 1-click backend provisioning for AutoDock Vina, Open Babel, FFmpeg, DSSP, and GROMACS.</p>
           </article>
         </div>
       </div>
@@ -880,33 +880,33 @@
           <p>Click any screenshot to inspect full resolution. Use Left / Right arrow keys or Escape inside the lightbox.</p>
         </div>
         <div class="gallery-grid">
-          <figure class="shot reveal" data-full="screenshots/01_dashboard_dark.png">
-            <img src="screenshots/01_dashboard_dark.png" alt="gmxStudio v3.9.0 Dark Theme Dashboard and Live Telemetry" loading="lazy">
+          <figure class="shot reveal" data-full="https://dhan-sat.github.io/gmxStudio-releases/screenshots/01_dashboard_dark.png">
+            <img src="https://dhan-sat.github.io/gmxStudio-releases/screenshots/01_dashboard_dark.png" alt="gmxStudio v3.9.0 Dark Theme Dashboard and Live Telemetry" loading="lazy">
             <figcaption><span>Dashboard (Dark Theme) &amp; Live Hardware Telemetry</span><span>PNG</span></figcaption>
           </figure>
-          <figure class="shot reveal" data-full="screenshots/02_dashboard_light.png">
-            <img src="screenshots/02_dashboard_light.png" alt="gmxStudio v3.9.0 Light Theme Dashboard" loading="lazy">
+          <figure class="shot reveal" data-full="https://dhan-sat.github.io/gmxStudio-releases/screenshots/02_dashboard_light.png">
+            <img src="https://dhan-sat.github.io/gmxStudio-releases/screenshots/02_dashboard_light.png" alt="gmxStudio v3.9.0 Light Theme Dashboard" loading="lazy">
             <figcaption><span>Dashboard (Light Theme)</span><span>PNG</span></figcaption>
           </figure>
-          <figure class="shot reveal" data-full="screenshots/03_advanced_hpc_fep.png">
-            <img src="screenshots/03_advanced_hpc_fep.png" alt="gmxStudio Advanced &amp; HPC with Live Alchemical FEP Lambda Schedule" loading="lazy">
+          <figure class="shot reveal" data-full="https://dhan-sat.github.io/gmxStudio-releases/screenshots/03_advanced_hpc_fep.png">
+            <img src="https://dhan-sat.github.io/gmxStudio-releases/screenshots/03_advanced_hpc_fep.png" alt="gmxStudio Advanced &amp; HPC with Live Alchemical FEP Lambda Schedule" loading="lazy">
             <figcaption><span>Advanced &amp; HPC: Live Alchemical FEP, REMD, Umbrella &amp; PLUMED</span><span>PNG</span></figcaption>
           </figure>
-          <figure class="shot reveal" data-full="screenshots/04_molecular_docking.png">
-            <img src="screenshots/04_molecular_docking.png" alt="gmxStudio Molecular Docking with AutoDock Vina, GNINA, Smina, and gmxDock-T" loading="lazy">
+          <figure class="shot reveal" data-full="https://dhan-sat.github.io/gmxStudio-releases/screenshots/04_molecular_docking.png">
+            <img src="https://dhan-sat.github.io/gmxStudio-releases/screenshots/04_molecular_docking.png" alt="gmxStudio Molecular Docking with AutoDock Vina, GNINA, Smina, and gmxDock-T" loading="lazy">
             <figcaption><span>Molecular Docking (Vina / GNINA / Smina / Experimental gmxDock-T)</span><span>PNG</span></figcaption>
           </figure>
-          <figure class="shot reveal" data-full="screenshots/05_split_docked_modules.png">
-            <img src="screenshots/05_split_docked_modules.png" alt="gmxStudio Side-by-Side Split Native QDockWidget Modules" loading="lazy">
+          <figure class="shot reveal" data-full="https://dhan-sat.github.io/gmxStudio-releases/screenshots/05_split_docked_modules.png">
+            <img src="https://dhan-sat.github.io/gmxStudio-releases/screenshots/05_split_docked_modules.png" alt="gmxStudio Side-by-Side Split Native QDockWidget Modules" loading="lazy">
             <figcaption><span>Side-by-Side Split Native QDockWidgets (Docking + Advanced &amp; HPC)</span><span>PNG</span></figcaption>
           </figure>
-          <figure class="shot reveal" data-full="screenshots/06_tabified_dock_group.png">
-            <img src="screenshots/06_tabified_dock_group.png" alt="gmxStudio Native Tabified Dock Group with Live Tabbed State Badge" loading="lazy">
+          <figure class="shot reveal" data-full="https://dhan-sat.github.io/gmxStudio-releases/screenshots/06_tabified_dock_group.png">
+            <img src="https://dhan-sat.github.io/gmxStudio-releases/screenshots/06_tabified_dock_group.png" alt="gmxStudio Native Tabified Dock Group with Live Tabbed State Badge" loading="lazy">
             <figcaption><span>Tabified Native Dock Group (Docked / Tabbed State)</span><span>PNG</span></figcaption>
           </figure>
-          <figure class="shot wide reveal" data-full="screenshots/07_floating_module_window.png">
-            <img src="screenshots/07_floating_module_window.png" alt="gmxStudio Floating Native QDockWidget Module Window" loading="lazy">
-            <figcaption><span>Floating Native Module Window (Molecular Docking with Safe Re-Dock)</span><span>PNG</span></figcaption>
+          <figure class="shot wide reveal" data-full="https://dhan-sat.github.io/gmxStudio-releases/screenshots/07_floating_module_window.png">
+            <img src="https://dhan-sat.github.io/gmxStudio-releases/screenshots/07_floating_module_window.png" alt="gmxStudio Floating Native QDockWidget Module Window" loading="lazy">
+            <figcaption><span>Floating Native Module Window (Trajectory Analysis with Safe Re-Dock)</span><span>PNG</span></figcaption>
           </figure>
         </div>
       </div>
@@ -921,44 +921,48 @@
         </div>
 
         <div class="platform-tabs" role="tablist" aria-label="Operating System">
-          <button class="platform-tab active" type="button" data-os="all">Show Both</button>
-          <button class="platform-tab" type="button" data-os="linux">Ubuntu / Debian Linux</button>
+          <button class="platform-tab active" type="button" data-os="all">Show All</button>
+          <button class="platform-tab" type="button" data-os="deb">Ubuntu / Debian (.deb)</button>
+          <button class="platform-tab" type="button" data-os="rpm">Fedora / RHEL / Rocky (.rpm)</button>
           <button class="platform-tab" type="button" data-os="windows">Windows 10 / 11</button>
         </div>
 
         <div class="two-col">
-          <div class="spotlight-card reveal" data-os-panel="linux">
-            <span class="card-tag">UBUNTU / DEBIAN LINUX</span>
-            <h3>Debian Package (.deb)</h3>
-            <p>Keeps your existing GROMACS installation (including custom GPU/oneAPI/CUDA/ROCm builds under <code>/usr/local/gromacs</code>). Verify checksum and install:</p>
+          <div class="spotlight-card reveal" data-os-panel="deb">
+            <span class="card-tag">UBUNTU / DEBIAN (x86_64)</span>
+            <h3>Standalone Debian Binary (.deb)</h3>
+            <p>Ed25519-signed standalone binary under <code>/opt/gmxstudio</code>. Keeps any custom GROMACS GPU build intact. <a href="https://github.com/dhan-sat/gmxStudio-releases/releases/download/v3.9.0/gmxstudio_3.9.0_amd64.deb">Download .deb &darr;</a></p>
             <div class="code-wrap">
-              <button class="copy-btn" type="button" data-copy="sha256sum -c SHA256SUMS.txt&#10;sudo apt-get update&#10;sudo apt-get install -y ./gmxstudio_3.9.0_all.deb&#10;gmxstudio --version&#10;gmxstudio">Copy</button>
-<pre>sha256sum -c SHA256SUMS.txt
+              <button class="copy-btn" type="button" data-copy="wget https://github.com/dhan-sat/gmxStudio-releases/releases/download/v3.9.0/gmxstudio_3.9.0_amd64.deb&#10;sudo apt-get update&#10;sudo apt-get install -y ./gmxstudio_3.9.0_amd64.deb&#10;gmxstudio --verify-integrity&#10;gmxstudio">Copy</button>
+<pre>wget https://github.com/dhan-sat/gmxStudio-releases/releases/download/v3.9.0/gmxstudio_3.9.0_amd64.deb
 sudo apt-get update
-sudo apt-get install -y ./gmxstudio_3.9.0_all.deb
-gmxstudio --version
-gmxstudio</pre>
-            </div>
-            <h3 style="margin-top:20px;">CentOS / RHEL / Rocky / AlmaLinux / Fedora (.rpm)</h3>
-            <p>Architecture-independent RPM using Python-version-neutral <code>/usr/share/gmxstudio</code> and weak <code>Recommends</code> dependencies so minimal CentOS/RHEL installs succeed without extra repos:</p>
-            <div class="code-wrap">
-              <button class="copy-btn" type="button" data-copy="sha256sum -c --ignore-missing SHA256SUMS.txt&#10;sudo dnf install -y ./gmxstudio-3.9.0-1.noarch.rpm&#10;# On CentOS 7 (yum): sudo yum localinstall -y ./gmxstudio-3.9.0-1.noarch.rpm&#10;gmxstudio --version&#10;gmxstudio">Copy</button>
-<pre>sha256sum -c --ignore-missing SHA256SUMS.txt
-sudo dnf install -y ./gmxstudio-3.9.0-1.noarch.rpm
-# On CentOS 7 (yum): sudo yum localinstall -y ./gmxstudio-3.9.0-1.noarch.rpm
-gmxstudio --version
+sudo apt-get install -y ./gmxstudio_3.9.0_amd64.deb
+gmxstudio --verify-integrity
 gmxstudio</pre>
             </div>
           </div>
 
-          <div class="spotlight-card reveal" data-os-panel="windows">
-            <span class="card-tag">WINDOWS 10 / 11 (x64)</span>
-            <h3>Installer (.exe) &amp; Portable (.zip)</h3>
-            <p>Includes multi-resolution Windows icon, bundled scientific runtime, and 1-click automatic installation for AutoDock Vina, Open Babel, FFmpeg, DSSP, and GROMACS:</p>
+          <div class="spotlight-card reveal" data-os-panel="rpm">
+            <span class="card-tag">FEDORA / RHEL / ROCKY (x86_64)</span>
+            <h3>Standalone RPM Binary (.rpm)</h3>
+            <p>Ed25519-signed standalone binary for Fedora, Rocky Linux, AlmaLinux, and RHEL. <a href="https://github.com/dhan-sat/gmxStudio-releases/releases/download/v3.9.0/gmxstudio-3.9.0-1.x86_64.rpm">Download .rpm &darr;</a></p>
             <div class="code-wrap">
-              <button class="copy-btn" type="button" data-copy="Get-FileHash .\gmxStudio-3.9.0-win64-setup.exe -Algorithm SHA256&#10;Get-Content .\SHA256SUMS-win64.txt&#10;.\gmxStudio-3.9.0-win64-setup.exe">Copy</button>
-<pre>Get-FileHash .\gmxStudio-3.9.0-win64-setup.exe -Algorithm SHA256
-Get-Content .\SHA256SUMS-win64.txt
+              <button class="copy-btn" type="button" data-copy="wget https://github.com/dhan-sat/gmxStudio-releases/releases/download/v3.9.0/gmxstudio-3.9.0-1.x86_64.rpm&#10;sudo dnf install -y ./gmxstudio-3.9.0-1.x86_64.rpm&#10;gmxstudio --verify-integrity&#10;gmxstudio">Copy</button>
+<pre>wget https://github.com/dhan-sat/gmxStudio-releases/releases/download/v3.9.0/gmxstudio-3.9.0-1.x86_64.rpm
+sudo dnf install -y ./gmxstudio-3.9.0-1.x86_64.rpm
+gmxstudio --verify-integrity
+gmxstudio</pre>
+            </div>
+          </div>
+
+          <div class="spotlight-card reveal" style="grid-column: 1 / -1;" data-os-panel="windows">
+            <span class="card-tag">WINDOWS 10 / 11 (x64)</span>
+            <h3>Windows Installer (.exe) &amp; Portable (.zip)</h3>
+            <p>Includes bundled scientific runtime, multi-resolution Windows icon, interactive tutorials, and 1-click backend setup. <a href="https://github.com/dhan-sat/gmxStudio-releases/releases/download/v3.9.0/gmxStudio-3.9.0-win64-setup.exe">Download Installer (.exe) &darr;</a> &middot; <a href="https://github.com/dhan-sat/gmxStudio-releases/releases/download/v3.9.0/gmxStudio-3.9.0-win64-portable.zip">Download Portable (.zip) &darr;</a></p>
+            <div class="code-wrap">
+              <button class="copy-btn" type="button" data-copy="Invoke-WebRequest -Uri https://github.com/dhan-sat/gmxStudio-releases/releases/download/v3.9.0/gmxStudio-3.9.0-win64-setup.exe -OutFile gmxStudio-3.9.0-win64-setup.exe&#10;Get-FileHash .\gmxStudio-3.9.0-win64-setup.exe -Algorithm SHA256&#10;.\gmxStudio-3.9.0-win64-setup.exe">Copy</button>
+<pre>Invoke-WebRequest -Uri https://github.com/dhan-sat/gmxStudio-releases/releases/download/v3.9.0/gmxStudio-3.9.0-win64-setup.exe -OutFile gmxStudio-3.9.0-win64-setup.exe
+Get-FileHash .\gmxStudio-3.9.0-win64-setup.exe -Algorithm SHA256
 .\gmxStudio-3.9.0-win64-setup.exe</pre>
             </div>
           </div>

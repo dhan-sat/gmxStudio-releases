@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>gmxStudio (GROMACS Studio &amp; GUI) — Windows &amp; Linux MD Sim, Docking, Martini 3 &amp; FEL Suite</title>
+  <meta name="description" content="gmxStudio (GROMACS Studio &amp; GUI) is a cross-platform desktop suite for Windows 10/11 and Ubuntu/Debian Linux for all-atom &amp; Martini 3 MD Sim, gmxDock-T (internal-coordinate grid, 4D ensemble, covalent, 3D FFT &amp; experimental heuristic PLIF) and AutoDock Vina/GNINA/Smina docking, OpenGL 3D molecular visualization, 11-mode Free Energy Landscape (FEL) plotting, and 44-metric trajectory analysis.">
+  <meta name="keywords" content="gmxStudio, GROMACS GUI, Martini 3, coarse-grained molecular dynamics, AutoDock Vina, GNINA, Smina, OpenSYCL, Intel Arc GPU, CUDA, ROCm, computational biophysics, Linux molecular dynamics software suite, protein aggregation, IDP analysis">
+  <meta name="author" content="Dhananjay Sateesh">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://dhan-sat.github.io/gmxStudio-releases/">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://dhan-sat.github.io/gmxStudio-releases/">
+  <meta property="og:title" content="gmxStudio: An Integrated Software Suite for Molecular Dynamics, Docking, and Structural Analysis">
+  <meta property="og:description" content="Cross-platform (Linux &amp; Windows) software suite for all-atom &amp; Martini 3 GROMACS MD, native QDockWidget workbench, docking, OpenGL 3D visualization, OpenSYCL/CUDA/ROCm GPU auto-tuning, and 53+ trajectory &amp; aggregation metrics.">
+  <meta property="og:image" content="https://dhan-sat.github.io/gmxStudio-releases/screenshots/00_workbench_showcase.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="gmxStudio: An Integrated Software Suite for Molecular Dynamics, Docking, and Structural Analysis">
+  <meta name="twitter:description" content="End-to-end GROMACS all-atom &amp; Martini 3 CGMD, docking, OpenGL 3D viewer, and 53+ trajectory analysis metrics on Linux and Windows.">
+  <meta name="twitter:image" content="https://dhan-sat.github.io/gmxStudio-releases/screenshots/00_workbench_showcase.png">
+
+  <!-- Scholarly Citation Metadata -->
+  <meta name="citation_title" content="gmxStudio: An Integrated Software Suite for Molecular Dynamics, Docking, and Structural Analysis">
+  <meta name="citation_author" content="Sateesh, Dhananjay">
+  <meta name="citation_publication_date" content="2026/12/25">
+  <meta name="citation_doi" content="10.5281/zenodo.25491136">
+  <meta name="citation_public_url" content="https://doi.org/10.5281/zenodo.25491136">
+  <meta name="citation_abstract_html_url" content="https://dhan-sat.github.io/gmxStudio-releases/">
+
+  <!-- Structured Data (Schema.org SoftwareApplication) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "gmxStudio",
+    "alternateName": "gmxStudio: An Integrated Software Suite for Molecular Dynamics, Docking, and Structural Analysis",
+    "softwareVersion": "3.9.0",
+    "applicationCategory": "ScienceApplication",
+    "operatingSystem": "Ubuntu/Debian Linux, Fedora/RHEL/Rocky Linux, Windows 10/11",
+    "description": "An integrated desktop software suite for all-atom and Martini 3 coarse-grained GROMACS molecular dynamics, gmxDock-T and AutoDock Vina/GNINA/Smina docking, depth-buffered OpenGL 3D visualization, 44-metric trajectory analysis, and protein aggregation/IDP convergence analysis.",
+    "url": "https://dhan-sat.github.io/gmxStudio-releases/",
+    "downloadUrl": "https://github.com/dhan-sat/gmxStudio-releases/releases/download/v3.9.0/gmxstudio_3.9.0_amd64.deb",
+    "screenshot": "https://dhan-sat.github.io/gmxStudio-releases/screenshots/00_workbench_showcase.png",
+    "identifier": "https://doi.org/10.5281/zenodo.25491136",
+    "isAccessibleForFree": true,
+    "sameAs": [
+      "https://github.com/dhan-sat/gmxStudio-releases",
+      "https://doi.org/10.5281/zenodo.25491136"
+    ],
+    "author": {
+      "@type": "Person",
+      "name": "Dhananjay Sateesh",
+      "url": "https://github.com/dhan-sat"
+    },
+    "license": "https://github.com/dhan-sat/gmxStudio-releases/blob/main/LICENSE",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD",
+      "description": "Free for Academic and Non-Commercial Research"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- GSAP 3 + ScrollTrigger + Lenis Smooth Scroll -->
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #070b14;
+      --bg-elev: #0d1424;
+      --bg-card: rgba(15, 23, 42, 0.72);
+      --bg-card-solid: #0f172a;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(56, 189, 248, 0.38);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #2dd4bf;
+      --accent-3: #818cf8;
+      --spotlight: rgba(56, 189, 248, 0.16);
+      --code-bg: #050811;
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      --radius: 16px;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f8fafc;
+      --bg-elev: #ffffff;
+      --bg-card: rgba(255, 255, 255, 0.88);
+      --bg-card-solid: #ffffff;
+      --border: rgba(15, 23, 42, 0.10);
+      --border-strong: rgba(37, 99, 235, 0.35);
+      --text: #0f172a;
+      --text-muted: #475569;
+      --accent: #2563eb;
+      --accent-2: #0d9488;
+      --accent-3: #4f46e5;
+      --spotlight: rgba(37, 99, 235, 0.10);
+      --code-bg: #0f172a;
+      --shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: auto;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    code, pre { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; }
+
+    .container {
+      width: min(1180px, 92vw);
+      margin: 0 auto;
+    }
+
+    /* Scroll Progress Bar (GSAP-driven) */
+    .scroll-progress {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 2.5px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
+      transform-origin: left center;
+      transform: scaleX(0);
+      z-index: 120;
+      pointer-events: none;
+    }
+
+    /* Floating Glass Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      background: color-mix(in srgb, var(--bg) 78%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+    .brand-badge {
+      width: 34px; height: 34px;
+      border-radius: 10px;
+      display: grid; place-items: center;
+      background: linear-gradient(135deg, #2563eb, #0d9488);
+      color: #fff;
+      font-size: 0.88rem;
+      font-weight: 800;
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.35);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .nav-links a { color: var(--text-muted); transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .theme-btn {
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .theme-btn:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+    .nav-cta {
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      color: #fff !important;
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.86rem;
+      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.32);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 12px 28px rgba(14, 165, 233, 0.42); }
+
+    /* ReactBits-style Aurora Mesh Hero */
+    .hero {
+      position: relative;
+      padding: 82px 0 64px;
+      overflow: hidden;
+    }
+    .aurora-bg {
+      position: absolute;
+      inset: -20% -10% auto -10%;
+      height: 620px;
+      background:
+        radial-gradient(40% 55% at 22% 30%, rgba(37, 99, 235, 0.28), transparent 70%),
+        radial-gradient(38% 50% at 78% 25%, rgba(13, 148, 136, 0.24), transparent 70%),
+        radial-gradient(35% 45% at 52% 65%, rgba(99, 102, 241, 0.18), transparent 72%);
+      filter: blur(50px);
+      pointer-events: none;
+      z-index: 0;
+      animation: auroraDrift 14s ease-in-out infinite alternate;
+    }
+    .grid-overlay {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 75% 65% at 50% 28%, #000 30%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 28%, #000 30%, transparent 100%);
+      opacity: 0.55;
+      pointer-events: none;
+      z-index: 0;
+    }
+    @keyframes auroraDrift {
+      0% { transform: translate3d(-2%, 0, 0) scale(1); }
+      100% { transform: translate3d(2%, -3%, 0) scale(1.06); }
+    }
+    .hero-inner { position: relative; z-index: 2; }
+
+    /* ReactBits ShinyText Pill */
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .shiny-pill {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.79rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      overflow: hidden;
+    }
+    .shiny-pill.accent {
+      border-color: var(--border-strong);
+      background: linear-gradient(110deg, rgba(56,189,248,0.14) 25%, rgba(45,212,191,0.28) 50%, rgba(56,189,248,0.14) 75%);
+      background-size: 220% 100%;
+      animation: shimmer 4.5s linear infinite;
+    }
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .hero h1 {
+      margin: 0 0 20px;
+      font-size: clamp(2.15rem, 4.6vw, 3.65rem);
+      font-weight: 800;
+      line-height: 1.09;
+      letter-spacing: -0.035em;
+      max-width: 960px;
+    }
+    .gradient-text {
+      background: linear-gradient(120deg, var(--accent), var(--accent-2), var(--accent-3));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .split-word { display: inline-block; will-change: transform, opacity; }
+
+    .hero .lead {
+      max-width: 780px;
+      font-size: clamp(1rem, 1.45vw, 1.14rem);
+      color: var(--text-muted);
+      margin: 0 0 32px;
+    }
+    .hero .lead strong { color: var(--text); font-weight: 600; }
+
+    /* Magnetic Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 48px;
+    }
+    .magnet-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: box-shadow 0.25s, border-color 0.25s, background 0.25s;
+      will-change: transform;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb, #0d9488);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.16);
+      box-shadow: 0 12px 32px rgba(37, 99, 235, 0.34);
+    }
+    .btn-primary:hover { box-shadow: 0 16px 40px rgba(13, 148, 136, 0.42); }
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--border-strong); }
+
+    /* Hero Tilted 3D Showcase Frame */
+    .hero-stage {
+      perspective: 1400px;
+      margin-bottom: 42px;
+    }
+    .tilted-frame {
+      position: relative;
+      border-radius: 18px;
+      padding: 10px;
+      background: linear-gradient(145deg, rgba(56,189,248,0.22), rgba(15,23,42,0.85) 45%, rgba(45,212,191,0.18));
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow);
+      transform-style: preserve-3d;
+      will-change: transform;
+      cursor: zoom-in;
+    }
+    .tilted-frame img {
+      display: block;
+      width: 100%;
+      border-radius: 12px;
+      background: #0b101b;
+    }
+    .stage-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 8px 4px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* ReactBits SpotlightCard (Cursor-Tracking Radial Glow) */
+    .spotlight-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      overflow: hidden;
+      transition: border-color 0.25s, transform 0.25s;
+      backdrop-filter: blur(12px);
+    }
+    .spotlight-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), var(--spotlight), transparent 62%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+    .spotlight-card:hover { border-color: var(--border-strong); }
+    .spotlight-card:hover::before { opacity: 1; }
+    .spotlight-card > * { position: relative; z-index: 1; }
+
+    /* Stats Row */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .stat-val {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+      background: linear-gradient(120deg, var(--text), var(--accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .stat-label {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* Infinite Tech Marquee */
+    .marquee-wrap {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: color-mix(in srgb, var(--bg-elev) 65%, transparent);
+      padding: 16px 0;
+      overflow: hidden;
+      mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+    }
+    .marquee-track {
+      display: flex;
+      gap: 36px;
+      width: max-content;
+      animation: marquee 28s linear infinite;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .marquee-track span { display: inline-flex; align-items: center; gap: 10px; }
+    .marquee-track span::before {
+      content: "";
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--accent-2);
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* Sections */
+    section.band { padding: 84px 0; }
+    section.band.alt { background: color-mix(in srgb, var(--bg-elev) 55%, transparent); }
+    .section-head {
+      max-width: 720px;
+      margin-bottom: 40px;
+    }
+    .section-eyebrow {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .section-head h2 {
+      margin: 0 0 10px;
+      font-size: clamp(1.65rem, 3vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+    .section-head p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    /* Bento Capability Grid */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .feature-grid .span-2 { grid-column: span 2; }
+    .card-tag {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      margin-bottom: 12px;
+    }
+    .spotlight-card h3 {
+      margin: 0 0 10px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .spotlight-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    .spotlight-card code {
+      font-size: 0.82rem;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: rgba(148, 163, 184, 0.14);
+      color: var(--text);
+    }
+
+    /* Gallery Grid */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .shot {
+      margin: 0;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg-card-solid);
+      cursor: zoom-in;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .shot.wide { grid-column: 1 / -1; }
+    .shot:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow);
+    }
+    .shot img {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #0b101b;
+    }
+    .shot figcaption {
+      padding: 13px 16px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Platform Install Switcher */
+    .platform-tabs {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      margin-bottom: 24px;
+      gap: 4px;
+    }
+    .platform-tab {
+      background: transparent;
+      color: var(--text-muted);
+      border: none;
+      padding: 9px 18px;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .platform-tab.active {
+      background: linear-gradient(135deg, #2563eb, #0d9488);
+      color: #fff;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    /* Code Blocks */
+    .code-wrap {
+      position: relative;
+      margin-top: 14px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--code-bg);
+    }
+    .code-wrap pre {
+      margin: 0;
+      padding: 16px 84px 16px 16px;
+      color: #e2e8f0;
+      font-size: 0.82rem;
+      line-height: 1.55;
+      overflow-x: auto;
+    }
+    .copy-btn {
+      position: absolute;
+      top: 10px; right: 10px;
+      background: rgba(56, 189, 248, 0.16);
+      color: #e0f2fe;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 8px;
+      padding: 5px 11px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .copy-btn:hover { background: rgba(56, 189, 248, 0.32); }
+
+    /* Quickstart 6-Step Grid */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .step-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-2);
+      margin-bottom: 8px;
+    }
+
+    /* Citation */
+    .cite-box {
+      padding: 20px 24px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      margin-bottom: 16px;
+    }
+    .cite-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 7, 15, 0.92);
+      backdrop-filter: blur(12px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 200;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: min(1420px, 94vw);
+      max-height: 88vh;
+      border-radius: 14px;
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.75);
+    }
+
+    @media (max-width: 980px) {
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .feature-grid .span-2 { grid-column: span 2; }
+      .steps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .two-col { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      .nav-links { display: none; }
+      .stats, .feature-grid, .gallery-grid, .steps-grid { grid-template-columns: 1fr; }
+      .feature-grid .span-2 { grid-column: span 1; }
+      .hero { padding: 54px 0 42px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .aurora-bg, .shiny-pill.accent, .marquee-track { animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" id="scroll-progress"></div>
+
+  <header>
+    <div class="container nav-inner">
+      <a class="brand" href="#top">
+        <span class="brand-badge">gS</span>
+        <span>gmxStudio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#features">Capabilities</a>
+        <a href="#gallery">Workbench Gallery</a>
+        <a href="#install">Download</a>
+        <a href="#quickstart">Quick Start</a>
+        <a href="#citation">Citation</a>
+        <a href="https://doi.org/10.5281/zenodo.25491136" target="_blank" rel="noopener">Zenodo DOI</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle Light or Dark Theme">Light Mode</button>
+        <a class="nav-cta magnet-btn" href="https://github.com/dhan-sat/gmxStudio-releases/releases/tag/v3.9.0" target="_blank" rel="noopener">Download v3.9.0</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="aurora-bg" aria-hidden="true"></div>
+      <div class="grid-overlay" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="pill-row">
+          <span class="shiny-pill accent">v3.9.0 Native QDockWidget Workbench</span>
+          <span class="shiny-pill">DOI: 10.5281/zenodo.25491136</span>
+          <span class="shiny-pill">Linux (.deb &amp; .rpm) &amp; Windows 10/11 (.exe)</span>
+          <span class="shiny-pill">Free for Academic Research</span>
+        </div>
+
+        <h1 class="hero-title">
+          An Integrated Software Suite for <span class="gradient-text">Molecular Dynamics, Docking,</span> and Structural Analysis
+        </h1>
+
+        <p class="lead">
+          <strong>gmxStudio</strong> unifies end-to-end all-atom and <strong>Martini 3</strong> coarse-grained GROMACS simulations,
+          built-in <strong>gmxDock-T</strong> and <strong>AutoDock Vina / GNINA / Smina</strong> docking, hardware-accelerated OpenGL 3D visualization,
+          OpenSYCL / CUDA / ROCm GPU auto-tuning, and <strong>53+ trajectory &amp; aggregation metrics</strong> inside a modular native desktop workbench.
+        </p>
+
+        <div class="btn-row">
+          <a class="magnet-btn btn-primary" href="#install">Download v3.9.0 (Linux &amp; Windows)</a>
+          <a class="magnet-btn btn-secondary" href="https://github.com/dhan-sat/gmxStudio-releases" target="_blank" rel="noopener">GitHub Releases</a>
+          <a class="magnet-btn btn-secondary" href="https://doi.org/10.5281/zenodo.25491136" target="_blank" rel="noopener">Zenodo Record (DOI)</a>
+        </div>
+
+        <div class="hero-stage">
+          <div class="tilted-frame" id="hero-tilt" data-full="https://dhan-sat.github.io/gmxStudio-releases/screenshots/00_workbench_showcase.png">
+            <img src="https://dhan-sat.github.io/gmxStudio-releases/screenshots/00_workbench_showcase.png" alt="gmxStudio v3.9.0 Native QDockWidget Workbench Showcase">
+            <div class="stage-caption">
+              <span><strong>v3.9.0 Live Desktop Capture</strong> &middot; Dashboard Dark, Live Alchemical FEP, Side-by-Side Split Docks &amp; Tabified Group</span>
+              <span>Click to inspect full resolution</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="spotlight-card stat-card">
+            <div class="stat-val" data-count="18" data-suffix=" Modules">18 Modules</div>
+            <div class="stat-label">Native QDockWidget panels: float, split, tabify, resize &amp; persist</div>
+          </div>
+          <div class="spotlight-card stat-card">
+            <div class="stat-val" data-count="53" data-suffix="+ Metrics">53+ Metrics</div>
+            <div class="stat-label">44 trajectory metrics + Aggregation, IDP &amp; 11-mode FEL Studio</div>
+          </div>
+          <div class="spotlight-card stat-card">
+            <div class="stat-val" data-count="126" data-suffix=" Tests">126 Tests</div>
+            <div class="stat-label">Offline-safe automated verification + SHA-256 &amp; SBOM provenance</div>
+          </div>
+          <div class="spotlight-card stat-card">
+            <div class="stat-val">XPU / CUDA / ROCm</div>
+            <div class="stat-label">Auto CPU/GPU threshold, 3-tier step-down &amp; 1-click tool auto-install</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee-wrap" aria-hidden="true">
+      <div class="marquee-track">
+        <span>GROMACS 2022–2026</span>
+        <span>Martini 3 ElNeDyn</span>
+        <span>AutoDock Vina &amp; GNINA</span>
+        <span>OpenSYCL Intel Arc XPU</span>
+        <span>NVIDIA CUDA &amp; AMD ROCm</span>
+        <span>Alchemical FEP &amp; REMD</span>
+        <span>PLUMED Metadynamics</span>
+        <span>OpenGL 3D Viewer</span>
+        <span>11-Mode FEL Studio</span>
+        <span>SLURM &amp; PBS HPC</span>
+        <span>GROMACS 2022–2026</span>
+        <span>Martini 3 ElNeDyn</span>
+        <span>AutoDock Vina &amp; GNINA</span>
+        <span>OpenSYCL Intel Arc XPU</span>
+        <span>NVIDIA CUDA &amp; AMD ROCm</span>
+        <span>Alchemical FEP &amp; REMD</span>
+        <span>PLUMED Metadynamics</span>
+        <span>OpenGL 3D Viewer</span>
+        <span>11-Mode FEL Studio</span>
+        <span>SLURM &amp; PBS HPC</span>
+      </div>
+    </div>
+
+    <section id="features" class="band">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">Architecture &amp; Scientific Core</span>
+          <h2>Key Capabilities</h2>
+          <p>Engineered for reproducible computational biophysics on local Linux &amp; Windows workstations and HPC clusters.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="spotlight-card span-2 reveal">
+            <span class="card-tag">v3.9.0 WORKBENCH</span>
+            <h3>Native QDockWidget Workspace &amp; Interactive Tutorials</h3>
+            <p>All 18 modules, the collapsible Navigation rail, bottom-default Execution Console, and Project Inspector are native <code>QDockWidget</code> panels with full manual rearrangement (float, split, tabify, and <code>Ctrl+Shift+R</code> reset). Built-in interactive tutorials (<code>F1</code>) guide first-time users and upgrades across Aggregation &amp; IDP, Docking, FEL/SHAM, and HPC.</p>
+          </article>
+          <article class="spotlight-card span-2 reveal">
+            <span class="card-tag">AUTONOMOUS MD</span>
+            <h3>All-Atom &amp; Martini 3 Coarse-Grained Pipeline</h3>
+            <p>Enter durations directly in <code>ps</code>, <code>ns</code>, or <code>&micro;s</code> for hands-free <code>Topology &rarr; Box &rarr; Solvate &rarr; Ions &rarr; EM &rarr; NVT &rarr; NPT &rarr; Production</code>. Includes built-in pure-Python Ramachandran secondary structure assignment and configurable ElNeDyn elastic networks.</p>
+          </article>
+          <article class="spotlight-card reveal">
+            <span class="card-tag">ACCELERATION</span>
+            <h3>Smart GPU / XPU Auto-Tuning</h3>
+            <p>Native support for Intel Arc OpenSYCL (oneAPI DPC++), NVIDIA CUDA, and AMD ROCm with live telemetry and 3-tier GPU step-down for Martini 3 virtual sites.</p>
+          </article>
+          <article class="spotlight-card reveal">
+            <span class="card-tag">DOCKING</span>
+            <h3>gmxDock-T &amp; Multi-Engine Screening</h3>
+            <p>AutoDock Vina, GNINA, and Smina alongside experimental built-in <strong>gmxDock-T</strong> (3D Pocket Finder, 4D ensemble, covalent, 3D FFT &amp; heuristic 3D PLIF scoring) with direct MD handoff.</p>
+          </article>
+          <article class="spotlight-card reveal">
+            <span class="card-tag">ENHANCED SAMPLING</span>
+            <h3>FEP, REMD, Umbrella &amp; PLUMED</h3>
+            <p>Live geometric REMD temperature ladders, 11-window alchemical FEP schedules, and validated <code>[Template / Export-Only]</code> input trees with allowlist-hardened SLURM/PBS scripts.</p>
+          </article>
+          <article class="spotlight-card reveal">
+            <span class="card-tag">3D OPENGL</span>
+            <h3>Depth-Buffered 3D Viewer</h3>
+            <p>Hardware-accelerated <code>QOpenGLWidget</code> viewport (24-bit depth, 4&times; MSAA) with secondary-structure cartoons, surfaces, ray-sphere picking, distance readout (&Aring;), and Kabsch playback.</p>
+          </article>
+          <article class="spotlight-card span-2 reveal">
+            <span class="card-tag">ANALYSIS &amp; AGGREGATION</span>
+            <h3>53+ Metrics, Block-Bootstrap WHAM &amp; 11-Mode FEL Studio</h3>
+            <p>Automatic 3-stage PBC unwrapping (<code>whole &rarr; nojump &rarr; center/fit</code>), topology-aware RMSD, true block-bootstrap WHAM PMF uncertainty, intermolecular H-bonds, &beta;-sheet evolution, GROMOS clustering, multi-replica JSD convergence, and 300/600 DPI publication figure export.</p>
+          </article>
+          <article class="spotlight-card span-2 reveal">
+            <span class="card-tag">ZERO-FRICTION SETUP</span>
+            <h3>Signed Standalone Binaries &amp; 1-Click Backend Setup</h3>
+            <p>Distributed as Ed25519-signed standalone binaries for Ubuntu/Debian (<code>.deb</code>), Fedora/RHEL/Rocky (<code>.rpm</code>), and Windows (<code>.exe</code> / portable <code>.zip</code>) with <code>--verify-integrity</code> verification and 1-click backend provisioning for AutoDock Vina, Open Babel, FFmpeg, DSSP, and GROMACS.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" class="band alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">Live Application Captures</span>
+          <h2>Interface Gallery</h2>
+          <p>Click any screenshot to inspect full resolution. Use Left / Right arrow keys or Escape inside the lightbox.</p>
+        </div>
+        <div class="gallery-grid">
+          <figure class="shot reveal" data-full="https://dhan-sat.github.io/gmxStudio-releases/screenshots/01_dashboard_dark.png">
+            <img src="https://dhan-sat.github.io/gmxStudio-releases/screenshots/01_dashboard_dark.png" alt="gmxStudio v3.9.0 Dark Theme Dashboard and Live Telemetry" loading="lazy">
+            <figcaption><span>Dashboard (Dark Theme) &amp; Live Hardware Telemetry</span><span>PNG</span></figcaption>
+          </figure>
+          <figure class="shot reveal" data-full="https://dhan-sat.github.io/gmxStudio-releases/screenshots/02_dashboard_light.png">
+            <img src="https://dhan-sat.github.io/gmxStudio-releases/screenshots/02_dashboard_light.png" alt="gmxStudio v3.9.0 Light Theme Dashboard" loading="lazy">
+            <figcaption><span>Dashboard (Light Theme)</span><span>PNG</span></figcaption>
+          </figure>
+          <figure class="shot reveal" data-full="https://dhan-sat.github.io/gmxStudio-releases/screenshots/03_advanced_hpc_fep.png">
+            <img src="https://dhan-sat.github.io/gmxStudio-releases/screenshots/03_advanced_hpc_fep.png" alt="gmxStudio Advanced &amp; HPC with Live Alchemical FEP Lambda Schedule" loading="lazy">
+            <figcaption><span>Advanced &amp; HPC: Live Alchemical FEP, REMD, Umbrella &amp; PLUMED</span><span>PNG</span></figcaption>
+          </figure>
+          <figure class="shot reveal" data-full="https://dhan-sat.github.io/gmxStudio-releases/screenshots/04_molecular_docking.png">
+            <img src="https://dhan-sat.github.io/gmxStudio-releases/screenshots/04_molecular_docking.png" alt="gmxStudio Molecular Docking with AutoDock Vina, GNINA, Smina, and gmxDock-T" loading="lazy">
+            <figcaption><span>Molecular Docking (Vina / GNINA / Smina / Experimental gmxDock-T)</span><span>PNG</span></figcaption>
+          </figure>
+          <figure class="shot reveal" data-full="https://dhan-sat.github.io/gmxStudio-releases/screenshots/05_split_docked_modules.png">
+            <img src="https://dhan-sat.github.io/gmxStudio-releases/screenshots/05_split_docked_modules.png" alt="gmxStudio Side-by-Side Split Native QDockWidget Modules" loading="lazy">
+            <figcaption><span>Side-by-Side Split Native QDockWidgets (Docking + Advanced &amp; HPC)</span><span>PNG</span></figcaption>
+          </figure>
+          <figure class="shot reveal" data-full="https://dhan-sat.github.io/gmxStudio-releases/screenshots/06_tabified_dock_group.png">
+            <img src="https://dhan-sat.github.io/gmxStudio-releases/screenshots/06_tabified_dock_group.png" alt="gmxStudio Native Tabified Dock Group with Live Tabbed State Badge" loading="lazy">
+            <figcaption><span>Tabified Native Dock Group (Docked / Tabbed State)</span><span>PNG</span></figcaption>
+          </figure>
+          <figure class="shot wide reveal" data-full="https://dhan-sat.github.io/gmxStudio-releases/screenshots/07_floating_module_window.png">
+            <img src="https://dhan-sat.github.io/gmxStudio-releases/screenshots/07_floating_module_window.png" alt="gmxStudio Floating Native QDockWidget Module Window" loading="lazy">
+            <figcaption><span>Floating Native Module Window (Trajectory Analysis with Safe Re-Dock)</span><span>PNG</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="install" class="band">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">Official Signed Releases</span>
+          <h2>Download &amp; Install (v3.9.0)</h2>
+          <p>Download official builds, SBOM, and SHA-256 checksums from <a href="https://github.com/dhan-sat/gmxStudio-releases/releases/tag/v3.9.0" target="_blank" rel="noopener">GitHub Releases (v3.9.0)</a>.</p>
+        </div>
+
+        <div class="platform-tabs" role="tablist" aria-label="Operating System">
+          <button class="platform-tab active" type="button" data-os="all">Show All</button>
+          <button class="platform-tab" type="button" data-os="deb">Ubuntu / Debian (.deb)</button>
+          <button class="platform-tab" type="button" data-os="rpm">Fedora / RHEL / Rocky (.rpm)</button>
+          <button class="platform-tab" type="button" data-os="windows">Windows 10 / 11</button>
+        </div>
+
+        <div class="two-col">
+          <div class="spotlight-card reveal" data-os-panel="deb">
+            <span class="card-tag">UBUNTU / DEBIAN (x86_64)</span>
+            <h3>Standalone Debian Binary (.deb)</h3>
+            <p>Ed25519-signed standalone binary under <code>/opt/gmxstudio</code>. Keeps any custom GROMACS GPU build intact. <a href="https://github.com/dhan-sat/gmxStudio-releases/releases/download/v3.9.0/gmxstudio_3.9.0_amd64.deb">Download .deb &darr;</a></p>
+            <div class="code-wrap">
+              <button class="copy-btn" type="button" data-copy="wget https://github.com/dhan-sat/gmxStudio-releases/releases/download/v3.9.0/gmxstudio_3.9.0_amd64.deb&#10;sudo apt-get update&#10;sudo apt-get install -y ./gmxstudio_3.9.0_amd64.deb&#10;gmxstudio --verify-integrity&#10;gmxstudio">Copy</button>
+<pre>wget https://github.com/dhan-sat/gmxStudio-releases/releases/download/v3.9.0/gmxstudio_3.9.0_amd64.deb
+sudo apt-get update
+sudo apt-get install -y ./gmxstudio_3.9.0_amd64.deb
+gmxstudio --verify-integrity
+gmxstudio</pre>
+            </div>
+          </div>
+
+          <div class="spotlight-card reveal" data-os-panel="rpm">
+            <span class="card-tag">FEDORA / RHEL / ROCKY (x86_64)</span>
+            <h3>Standalone RPM Binary (.rpm)</h3>
+            <p>Ed25519-signed standalone binary for Fedora, Rocky Linux, AlmaLinux, and RHEL. <a href="https://github.com/dhan-sat/gmxStudio-releases/releases/download/v3.9.0/gmxstudio-3.9.0-1.x86_64.rpm">Download .rpm &darr;</a></p>
+            <div class="code-wrap">
+              <button class="copy-btn" type="button" data-copy="wget https://github.com/dhan-sat/gmxStudio-releases/releases/download/v3.9.0/gmxstudio-3.9.0-1.x86_64.rpm&#10;sudo dnf install -y ./gmxstudio-3.9.0-1.x86_64.rpm&#10;gmxstudio --verify-integrity&#10;gmxstudio">Copy</button>
+<pre>wget https://github.com/dhan-sat/gmxStudio-releases/releases/download/v3.9.0/gmxstudio-3.9.0-1.x86_64.rpm
+sudo dnf install -y ./gmxstudio-3.9.0-1.x86_64.rpm
+gmxstudio --verify-integrity
+gmxstudio</pre>
+            </div>
+          </div>
+
+          <div class="spotlight-card reveal" style="grid-column: 1 / -1;" data-os-panel="windows">
+            <span class="card-tag">WINDOWS 10 / 11 (x64)</span>
+            <h3>Windows Installer (.exe) &amp; Portable (.zip)</h3>
+            <p>Includes bundled scientific runtime, multi-resolution Windows icon, interactive tutorials, and 1-click backend setup. <a href="https://github.com/dhan-sat/gmxStudio-releases/releases/download/v3.9.0/gmxStudio-3.9.0-win64-setup.exe">Download Installer (.exe) &darr;</a> &middot; <a href="https://github.com/dhan-sat/gmxStudio-releases/releases/download/v3.9.0/gmxStudio-3.9.0-win64-portable.zip">Download Portable (.zip) &darr;</a></p>
+            <div class="code-wrap">
+              <button class="copy-btn" type="button" data-copy="Invoke-WebRequest -Uri https://github.com/dhan-sat/gmxStudio-releases/releases/download/v3.9.0/gmxStudio-3.9.0-win64-setup.exe -OutFile gmxStudio-3.9.0-win64-setup.exe&#10;Get-FileHash .\gmxStudio-3.9.0-win64-setup.exe -Algorithm SHA256&#10;.\gmxStudio-3.9.0-win64-setup.exe">Copy</button>
+<pre>Invoke-WebRequest -Uri https://github.com/dhan-sat/gmxStudio-releases/releases/download/v3.9.0/gmxStudio-3.9.0-win64-setup.exe -OutFile gmxStudio-3.9.0-win64-setup.exe
+Get-FileHash .\gmxStudio-3.9.0-win64-setup.exe -Algorithm SHA256
+.\gmxStudio-3.9.0-win64-setup.exe</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="quickstart" class="band alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">End-to-End Workflow</span>
+          <h2>Six Steps From PDB to Publication</h2>
+          <p>Go from a PDB ID or local structure to completed MD trajectories, 3D inspection, and 600 DPI figures.</p>
+        </div>
+        <div class="steps-grid">
+          <article class="spotlight-card reveal">
+            <div class="step-num">STEP 01</div>
+            <h3>Verify Engine &amp; Create Project</h3>
+            <p>Confirm your active GROMACS binary and hardware mode (<strong>Auto</strong>, <strong>Force GPU</strong>, or <strong>Force CPU</strong>), then initialize an All-Atom or Martini 3 workspace.</p>
+          </article>
+          <article class="spotlight-card reveal">
+            <div class="step-num">STEP 02</div>
+            <h3>Fetch or Import Structures</h3>
+            <p>Query <strong>RCSB PDB</strong>, <strong>AlphaFold DB</strong>, or <strong>PubChem 3D</strong> directly, or import local <code>.pdb</code>, <code>.gro</code>, <code>.cif</code>, and pre-parameterized ligand <code>.zip</code> bundles.</p>
+          </article>
+          <article class="spotlight-card reveal">
+            <div class="step-num">STEP 03</div>
+            <h3>Optional Molecular Docking</h3>
+            <p>Detect binding pockets in 3D and run AutoDock Vina, GNINA, Smina, or experimental <strong>gmxDock-T</strong> with direct handoff to GROMACS MD.</p>
+          </article>
+          <article class="spotlight-card reveal">
+            <div class="step-num">STEP 04</div>
+            <h3>Run Autonomous Batch Pipeline</h3>
+            <p>Enter NVT, NPT, and Production durations in <code>ps</code>, <code>ns</code>, or <code>&micro;s</code> and monitor live CPU/RAM/GPU telemetry as stages advance.</p>
+          </article>
+          <article class="spotlight-card reveal">
+            <div class="step-num">STEP 05</div>
+            <h3>Inspect Trajectories in 3D</h3>
+            <p>Load <code>prod.gro</code> + <code>prod.xtc</code> in the OpenGL 3D Viewer, toggle cartoons/ligands/solvent, measure distances in &Aring;, and export MP4 movies.</p>
+          </article>
+          <article class="spotlight-card reveal">
+            <div class="step-num">STEP 06</div>
+            <h3>Analyze, Plot &amp; Export</h3>
+            <p>Run 44 trajectory metrics, Aggregation &amp; IDP convergence, block-bootstrap WHAM PMFs, and 11-mode Free Energy Landscapes at 300/600 DPI.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="citation" class="band">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">Reproducible Research</span>
+          <h2>Academic Citation</h2>
+          <p>If you use gmxStudio in published research, please cite the Zenodo DOI alongside GROMACS, Martini 3, and AutoDock Vina.</p>
+        </div>
+        <div class="cite-box reveal">
+          <div class="cite-label">APA FORMAT</div>
+          <p style="margin:0;">Sateesh, D. (2026). <em>gmxStudio</em> (Version 3.9.0) [Computer software]. <a href="https://doi.org/10.5281/zenodo.25491136" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25491136</a></p>
+        </div>
+        <div class="code-wrap reveal">
+          <button class="copy-btn" type="button" data-copy="@software{sateesh_2026_gmxstudio,&#10;  author       = {Dhananjay Sateesh},&#10;  title        = {gmxStudio: An Integrated Software Suite for Molecular Dynamics, Docking, and Structural Analysis},&#10;  version      = {3.9.0},&#10;  year         = {2026},&#10;  publisher    = {GitHub / Zenodo},&#10;  doi          = {10.5281/zenodo.25491136},&#10;  url          = {https://doi.org/10.5281/zenodo.25491136},&#10;  license      = {Proprietary (Free for Academic &amp; Non-Commercial Research)}&#10;}">Copy BibTeX</button>
+<pre>@software{sateesh_2026_gmxstudio,
+  author       = {Dhananjay Sateesh},
+  title        = {gmxStudio: An Integrated Software Suite for Molecular Dynamics, Docking, and Structural Analysis},
+  version      = {3.9.0},
+  year         = {2026},
+  publisher    = {GitHub / Zenodo},
+  doi          = {10.5281/zenodo.25491136},
+  url          = {https://doi.org/10.5281/zenodo.25491136},
+  license      = {Proprietary (Free for Academic &amp; Non-Commercial Research)}
+}</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>Copyright &copy; 2026 Dhananjay Sateesh &middot; Proprietary (Free for Academic &amp; Non-Commercial Research)</div>
+      <div class="footer-links">
+        <a href="https://github.com/dhan-sat/gmxStudio-releases" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/dhan-sat/gmxStudio-releases/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="https://github.com/dhan-sat/gmxStudio-releases/blob/main/LICENSE" target="_blank" rel="noopener">License</a>
+        <a href="https://github.com/dhan-sat/gmxStudio-releases/blob/main/CITATION.cff" target="_blank" rel="noopener">CITATION.cff</a>
+        <a href="https://doi.org/10.5281/zenodo.25491136" target="_blank" rel="noopener">Zenodo DOI</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+    <img id="lightbox-img" src="" alt="Full resolution gmxStudio screenshot">
+  </div>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', function () {
+      var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // 1. Dark / Light Theme Toggle
+      var themeBtn = document.getElementById('theme-toggle');
+      var rootEl = document.documentElement;
+      function syncThemeBtn() {
+        themeBtn.textContent = rootEl.getAttribute('data-theme') === 'light' ? 'Dark Mode' : 'Light Mode';
+      }
+      themeBtn.addEventListener('click', function () {
+        var next = rootEl.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        rootEl.setAttribute('data-theme', next);
+        syncThemeBtn();
+      });
+      syncThemeBtn();
+
+      // 2. ReactBits SpotlightCard cursor-tracking radial glow
+      document.querySelectorAll('.spotlight-card').forEach(function (card) {
+        card.addEventListener('pointermove', function (e) {
+          var rect = card.getBoundingClientRect();
+          card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+          card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+        });
+      });
+
+      // 3. ReactBits Magnet CTA pull effect
+      if (!reducedMotion) {
+        document.querySelectorAll('.magnet-btn').forEach(function (btn) {
+          btn.addEventListener('pointermove', function (e) {
+            var r = btn.getBoundingClientRect();
+            var dx = (e.clientX - (r.left + r.width / 2)) * 0.16;
+            var dy = (e.clientY - (r.top + r.height / 2)) * 0.16;
+            btn.style.transform = 'translate3d(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px,0)';
+          });
+          btn.addEventListener('pointerleave', function () {
+            btn.style.transform = 'translate3d(0,0,0)';
+          });
+        });
+
+        // 4. ReactBits TiltedCard 3D perspective on Hero Showcase
+        var heroTilt = document.getElementById('hero-tilt');
+        if (heroTilt) {
+          heroTilt.addEventListener('pointermove', function (e) {
+            var r = heroTilt.getBoundingClientRect();
+            var px = (e.clientX - r.left) / r.width - 0.5;
+            var py = (e.clientY - r.top) / r.height - 0.5;
+            heroTilt.style.transform = 'rotateX(' + (-py * 6).toFixed(2) + 'deg) rotateY(' + (px * 6).toFixed(2) + 'deg)';
+          });
+          heroTilt.addEventListener('pointerleave', function () {
+            heroTilt.style.transform = 'rotateX(0deg) rotateY(0deg)';
+          });
+        }
+      }
+
+      // 5. Platform Filter Tabs
+      document.querySelectorAll('.platform-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          document.querySelectorAll('.platform-tab').forEach(function (t) { t.classList.remove('active'); });
+          tab.classList.add('active');
+          var os = tab.getAttribute('data-os');
+          document.querySelectorAll('[data-os-panel]').forEach(function (panel) {
+            var match = os === 'all' || panel.getAttribute('data-os-panel') === os;
+            panel.style.display = match ? '' : 'none';
+          });
+        });
+      });
+
+      // 6. Copy-to-Clipboard Buttons
+      document.querySelectorAll('.copy-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var text = btn.getAttribute('data-copy');
+          if (!navigator.clipboard) return;
+          navigator.clipboard.writeText(text).then(function () {
+            var prev = btn.textContent;
+            btn.textContent = 'Copied';
+            setTimeout(function () { btn.textContent = prev; }, 1600);
+          });
+        });
+      });
+
+      // 7. Lightbox with Keyboard Arrow Navigation
+      var lb = document.getElementById('lightbox');
+      var lbImg = document.getElementById('lightbox-img');
+      var shots = Array.prototype.slice.call(document.querySelectorAll('[data-full]'));
+      var currentShotIdx = -1;
+      function openShot(i) {
+        if (i < 0 || i >= shots.length) return;
+        currentShotIdx = i;
+        lbImg.src = shots[i].getAttribute('data-full');
+        lb.classList.add('open');
+      }
+      shots.forEach(function (el, idx) {
+        el.addEventListener('click', function () { openShot(idx); });
+      });
+      lb.addEventListener('click', function () {
+        lb.classList.remove('open');
+        lbImg.src = '';
+      });
+      document.addEventListener('keydown', function (e) {
+        if (!lb.classList.contains('open')) return;
+        if (e.key === 'Escape') { lb.classList.remove('open'); lbImg.src = ''; }
+        if (e.key === 'ArrowRight') { openShot((currentShotIdx + 1) % shots.length); }
+        if (e.key === 'ArrowLeft') { openShot((currentShotIdx - 1 + shots.length) % shots.length); }
+      });
+
+      // 8. Lenis Smooth Scroll + GSAP 3 + ScrollTrigger Choreography
+      var lenis = null;
+      if (!reducedMotion && typeof window.Lenis === 'function') {
+        lenis = new window.Lenis({
+          duration: 1.15,
+          easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); },
+          smoothWheel: true
+        });
+        document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+          anchor.addEventListener('click', function (e) {
+            var targetId = anchor.getAttribute('href');
+            if (!targetId || targetId === '#') return;
+            var targetEl = document.querySelector(targetId);
+            if (targetEl && lenis) {
+              e.preventDefault();
+              lenis.scrollTo(targetEl, { offset: -76 });
+            }
+          });
+        });
+      }
+
+      if (!reducedMotion && typeof window.gsap !== 'undefined') {
+        var gsap = window.gsap;
+        if (typeof window.ScrollTrigger !== 'undefined') {
+          gsap.registerPlugin(window.ScrollTrigger);
+        }
+        if (lenis) {
+          lenis.on('scroll', function () {
+            if (window.ScrollTrigger) window.ScrollTrigger.update();
+          });
+          gsap.ticker.add(function (time) { lenis.raf(time * 1000); });
+          gsap.ticker.lagSmoothing(0);
+        }
+
+        // Scroll progress indicator
+        gsap.to('#scroll-progress', {
+          scaleX: 1,
+          ease: 'none',
+          scrollTrigger: { trigger: document.body, start: 'top top', end: 'bottom bottom', scrub: 0.2 }
+        });
+
+        // Hero entrance choreography
+        gsap.from('.pill-row .shiny-pill', { y: 16, opacity: 0, duration: 0.6, stagger: 0.08, ease: 'power3.out' });
+        gsap.from('.hero-title', { y: 26, opacity: 0, duration: 0.8, delay: 0.12, ease: 'power3.out' });
+        gsap.from('.hero .lead, .btn-row', { y: 20, opacity: 0, duration: 0.7, delay: 0.24, stagger: 0.1, ease: 'power3.out' });
+        gsap.from('#hero-tilt', { y: 36, opacity: 0, scale: 0.97, duration: 0.9, delay: 0.32, ease: 'power3.out' });
+
+        // CountUp numeric stat counters
+        document.querySelectorAll('[data-count]').forEach(function (el) {
+          var target = parseInt(el.getAttribute('data-count'), 10);
+          var suffix = el.getAttribute('data-suffix') || '';
+          var obj = { val: 0 };
+          gsap.to(obj, {
+            val: target,
+            duration: 1.4,
+            ease: 'power2.out',
+            scrollTrigger: { trigger: el, start: 'top 88%', once: true },
+            onUpdate: function () { el.textContent = Math.round(obj.val) + suffix; }
+          });
+        });
+
+        // Scroll-triggered reveals
+        gsap.utils.toArray('.reveal').forEach(function (el) {
+          gsap.from(el, {
+            y: 28,
+            opacity: 0,
+            duration: 0.7,
+            ease: 'power2.out',
+            scrollTrigger: { trigger: el, start: 'top 88%', once: true }
+          });
+        });
+      } else if (lenis) {
+        function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+        requestAnimationFrame(raf);
+      }
+    });
+  </script>
+</body>
+</html>
