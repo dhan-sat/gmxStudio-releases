@@ -2,6 +2,13 @@
 
 All notable changes to **gmxStudio** are documented in this file.
 
+## [4.0.0] — 2026-12-27
+### Added
+- **Android Remote Companion App (`gmxStudio-Remote-v4.0.0-android.apk`)**: Monitor active GROMACS workstations and simulation telemetry from Android over an encrypted outbound relay with zero port forwarding or firewall configuration.
+- **Email-Bound Ed25519 Licensing & In-App Activation**: Strict email-bound license activation (`GMX-XXXX-XXXX-XXXX`) paired with hardware-bound Ed25519 + AES-256-GCM local verification and an in-app **Sign Up & Request License Key** workflow with automated email delivery.
+- **Hardened Remote Command Allowlist**: Strict allowlisted remote actions (`PAUSE_JOB`, `RESUME_JOB`, `STOP_JOB`, `RUN_PROJECT_STAGE`, `RUN_PRESET_PIPELINE`, `FETCH_CONSOLE_TAIL`, `RUN_ANALYSIS_PRESET`) with expiry and replay protection (zero arbitrary shell execution).
+- **Privacy Policy**: Added public `privacy.html` documenting account, telemetry, and permanent account deletion practices.
+
 ## [3.9.0] — 2026-12-25
 ### Fixed
 - Resolved UI layout, theme contrast, window title duplication, and exit/system-tray confirmation issues during active simulations.
