@@ -2,8 +2,8 @@ cff-version: 1.2.0
 title: "gmxStudio: An Integrated Software Suite for Molecular Dynamics, Docking, and Structural Analysis"
 message: "If you use gmxStudio in your research or publications, please cite it using the metadata below (along with the underlying simulation and docking engines such as GROMACS, Martini 3, AutoDock Vina, and Open Babel)."
 type: software
-version: "3.9.0"
-date-released: "2026-12-22"
+version: "4.0.0"
+date-released: "2026-12-27"
 doi: 10.5281/zenodo.25491136
 url: "https://doi.org/10.5281/zenodo.25491136"
 repository-code: "https://github.com/dhan-sat/gmxStudio-releases"
@@ -21,13 +21,20 @@ keywords:
   - computational biophysics
   - molecular docking
   - AutoDock Vina
+  - gmxDock-T
+  - IDP aggregation
+  - amyloid nucleation
+  - Android remote companion
   - OpenGL
-  - Linux desktop
   - PySide6
 abstract: >-
-  gmxStudio is a Linux desktop software suite for all-atom and Martini 3
-  coarse-grained GROMACS molecular dynamics simulations (with OpenSYCL/oneAPI,
-  CUDA, and ROCm GPU auto-tuning), AutoDock Vina/GNINA/Smina molecular docking,
-  depth-buffered OpenGL 3D molecular visualization, and automated 44-metric
-  trajectory analysis with reproducible project provenance and Ed25519-signed
-  binary releases.
+  gmxStudio v4.0.0 is a cross-platform computational biophysics software suite
+  for Linux (.deb/.rpm), Windows 10/11 (.exe/.zip), and Android 7.0+ (gmxStudio
+  Remote Companion .apk) enabling researchers to design, launch, configure, and
+  monitor molecular simulations at their workstation or on the go. It unifies
+  all-atom and Martini 3 coarse-grained GROMACS MD with OpenSYCL/CUDA/ROCm GPU
+  auto-tuning, built-in gmxDock-T and AutoDock Vina/GNINA/Smina docking,
+  depth-buffered OpenGL 3D visualization, automated 44-metric trajectory
+  analysis, a 12-module IDP Polymer Physics and Amyloid Aggregation Studio, an
+  11-mode Free Energy Landscape Studio, opt-in zero-port 18-action Android
+  remote control, and Ed25519-signed binary releases.

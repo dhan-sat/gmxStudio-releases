@@ -1,4 +1,4 @@
+# Exclude documentation website HTML/CSS/JS from GitHub Linguist language bar
 *.html linguist-documentation
-*.css linguist-documentation
-*.js linguist-documentation
 docs/** linguist-documentation
+benchmarks/** linguist-vendored

@@ -1,9 +1,10 @@
 {
   "title": "gmxStudio: An Integrated Software Suite for Molecular Dynamics, Docking, and Structural Analysis",
-  "description": "Open-source Linux desktop graphical software suite for GROMACS molecular dynamics simulations, AutoDock Vina molecular docking, depth-buffered OpenGL 3D molecular visualization, and trajectory analysis with reproducible project provenance.",
+  "version": "4.0.0",
+  "description": "gmxStudio v4.0.0 is a cross-platform computational biophysics software suite for Ubuntu/Debian Linux (.deb), Fedora/RHEL/Rocky/AlmaLinux (.rpm), Windows 10/11 (.exe / portable .zip), and Android 7.0+ (gmxStudio Remote Companion .apk) that lets researchers design, launch, configure, and monitor molecular simulations both at their workstation and on the go from mobile. It unifies end-to-end GROMACS all-atom and Martini 3 coarse-grained molecular dynamics (with pure-Python Ramachandran secondary structure assignment, ElNeDyn elastic networks, and OpenSYCL/CUDA/ROCm 3-tier GPU auto-tuning), built-in gmxDock-T (3D Pocket Finder, 4D ensemble, covalent, peptide, 3D FFT protein-protein, and experimental heuristic 3D PLIF scoring) alongside AutoDock Vina/GNINA/Smina docking, depth-buffered OpenGL 3D molecular visualization, automated 44-metric trajectory analysis with 3-stage PBC unwrapping, an overhauled 12-module IDP Polymer Physics and Amyloid Aggregation Studio (oligomer nucleation kinetics N_max(t), <N>_w(t), t_50, Flory scaling exponent nu, Das-Pappu Diagram of States, Q-tensor cross-beta nematic order P2, aromatic pi-pi stacking, and 250 DPI 6-panel master figures), an 11-mode Free Energy Landscape (FEL) & SHAM Studio, SLURM/PBS HPC script generation, Ed25519-signed releases, and opt-in zero-port full-suite Android remote control (18 strictly allowlisted simulation actions, outbound TLS 443 only).",
   "upload_type": "software",
   "access_right": "open",
-  "notes": "Proprietary — Free for Academic & Non-Commercial Research Only (Copyright 2026 Dhananjay Sateesh)",
+  "notes": "Proprietary \u2014 Free for Academic & Non-Commercial Research Only (Copyright 2026 Dhananjay Sateesh).",
   "creators": [
     {
       "name": "Sateesh, Dhananjay"
@@ -12,11 +13,19 @@
   "keywords": [
     "GROMACS",
     "molecular dynamics",
-    "computational biophysics",
-    "AutoDock Vina",
+    "Martini 3",
+    "coarse-grained molecular dynamics",
     "molecular docking",
+    "AutoDock Vina",
+    "GNINA",
+    "gmxDock-T",
+    "computational biophysics",
+    "intrinsically disordered proteins",
+    "amyloid aggregation",
+    "free energy landscape",
     "OpenGL",
-    "Linux",
+    "OpenSYCL",
+    "Android remote companion",
     "scientific software"
   ]
 }
