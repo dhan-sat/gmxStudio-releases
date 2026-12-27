@@ -89,7 +89,7 @@
       {
         "@type": "ListItem",
         "position": 2,
-        "name": "v4.0.0 Releases (Linux, Windows & Android)",
+        "name": "v4.0.0 Releases (Linux & Windows)",
         "item": "https://github.com/dhan-sat/gmxStudio-releases/releases/tag/v4.0.0"
       }
     ]
@@ -105,7 +105,7 @@
         "name": "Is gmxStudio free for academic and university research?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. gmxStudio is free for academic and non-commercial research on Ubuntu/Debian Linux, Fedora/RHEL/Rocky Linux, and Windows 10/11, using free email-bound license keys—simply sign up inside gmxStudio, click Request License Key, and activate with the key emailed to you."
+          "text": "Yes. gmxStudio is free for academic and non-commercial research on Ubuntu/Debian Linux, Fedora/RHEL/Rocky Linux, and Windows 10/11, with zero manual license activation steps."
         }
       },
       {
@@ -800,7 +800,6 @@
         <a href="#quickstart">Quick Start</a>
         <a href="#citation">Citation</a>
         <a href="https://doi.org/10.5281/zenodo.25491136" target="_blank" rel="noopener">Zenodo DOI</a>
-        <a href="https://dhan-sat.github.io/gmxStudio-releases/privacy.html">Privacy Policy</a>
       </nav>
       <div class="nav-actions">
         <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle Light or Dark Theme">Light Mode</button>
@@ -815,7 +814,7 @@
       <div class="grid-overlay" aria-hidden="true"></div>
       <div class="container hero-inner">
         <div class="pill-row">
-          <span class="shiny-pill accent">v4.0.0 Desktop Workbench &amp; Android Remote Companion</span>
+          <span class="shiny-pill accent">v4.0.0 Native QDockWidget Workbench</span>
           <span class="shiny-pill">DOI: 10.5281/zenodo.25491136</span>
           <span class="shiny-pill">Linux (.deb &amp; .rpm) &amp; Windows 10/11 (.exe)</span>
           <span class="shiny-pill">Free for Academic Research</span>
@@ -839,7 +838,7 @@
 
         <div class="hero-stage">
           <div class="tilted-frame" id="hero-tilt" data-full="https://dhan-sat.github.io/gmxStudio-releases/screenshots/00_workbench_showcase.png">
-            <img src="https://dhan-sat.github.io/gmxStudio-releases/screenshots/00_workbench_showcase.png" alt="gmxStudio v4.0.0 Desktop Workbench &amp; Android Remote Companion Showcase">
+            <img src="https://dhan-sat.github.io/gmxStudio-releases/screenshots/00_workbench_showcase.png" alt="gmxStudio v4.0.0 Native QDockWidget Workbench Showcase">
             <div class="stage-caption">
               <span><strong>v4.0.0 Live Desktop Capture</strong> &middot; Dashboard Dark, Live Alchemical FEP, Side-by-Side Split Docks &amp; Tabified Group</span>
               <span>Click to inspect full resolution</span>
@@ -1039,16 +1038,11 @@ Get-FileHash .\gmxStudio-4.0.0-win64-setup.exe -Algorithm SHA256
 .\gmxStudio-4.0.0-win64-setup.exe</pre>
             </div>
           </div>
+
           <div class="spotlight-card reveal" style="grid-column: 1 / -1;" data-os-panel="android">
-            <span class="card-tag">ANDROID REMOTE COMPANION (APK)</span>
-            <h3>Android Remote Companion (.apk)</h3>
-            <p>Monitor live GROMACS simulations, inspect workstation status, and send allowlisted remote commands from your Android phone with encrypted, zero-port-forwarding sync. <a href="https://github.com/dhan-sat/gmxStudio-releases/releases/download/v4.0.0/gmxStudio-Remote-v4.0.0-android.apk">Download Android APK &darr;</a> &middot; <a href="https://github.com/dhan-sat/gmxStudio-releases/releases/download/v4.0.0/gmxStudio-Remote-v4.0.0-android.apk.sha256">SHA-256 Checksum</a></p>
-            <div class="code-wrap">
-              <button class="copy-btn" type="button" data-copy="1. Download gmxStudio-Remote-v4.0.0-android.apk on your Android device&#10;2. Tap the APK and allow Install from this browser once&#10;3. Sign in with your gmxStudio account and email-bound license key">Copy</button>
-<pre>1. Download gmxStudio-Remote-v4.0.0-android.apk on your Android device
-2. Tap the APK and allow "Install unknown apps" for your browser once
-3. Sign in with your gmxStudio account and email-bound license key</pre>
-            </div>
+            <span class="card-tag">ANDROID 7.0+ COMPANION</span>
+            <h3>gmxStudio Remote Companion (.apk)</h3>
+            <p>Optional live simulation monitoring and allowlisted job control from Android. Disabled by default on desktop workstations (outbound TLS 443 only, zero inbound ports). <a href="https://github.com/dhan-sat/gmxStudio-releases/releases/download/v4.0.0/gmxStudio-Remote-v4.0.0-android.apk">Download Android APK &darr;</a> &middot; <a href="https://github.com/dhan-sat/gmxStudio-releases/releases/download/v4.0.0/gmxStudio-Remote-v4.0.0-android.apk.sha256">SHA-256 Checksum</a> &middot; <a href="privacy.html">Privacy Policy</a></p>
           </div>
 
         </div>
@@ -1107,7 +1101,7 @@ Get-FileHash .\gmxStudio-4.0.0-win64-setup.exe -Algorithm SHA256
         <div class="two-col">
           <article class="spotlight-card reveal">
             <h3>Is gmxStudio free for academic and university research?</h3>
-            <p>Yes. gmxStudio is free for academic and non-commercial research on Ubuntu/Debian Linux, Fedora/RHEL/Rocky Linux, and Windows 10/11, using free email-bound license keys—simply sign up inside gmxStudio, click Request License Key, and activate with the key emailed to you.</p>
+            <p>Yes. gmxStudio is free for academic and non-commercial research on Ubuntu/Debian Linux, Fedora/RHEL/Rocky Linux, and Windows 10/11, with zero manual license activation steps.</p>
           </article>
           <article class="spotlight-card reveal">
             <h3>Which GROMACS versions, force fields, and GPUs does gmxStudio support?</h3>
