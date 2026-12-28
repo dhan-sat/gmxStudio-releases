@@ -1,4 +1,11 @@
-# Exclude website HTML/docs from GitHub Linguist, keep Python benchmarks detectable
 *.html linguist-documentation
+*.css linguist-documentation
+*.js linguist-documentation
 docs/** linguist-documentation
-benchmarks/**/*.py linguist-detectable=true
+benchmarks/** linguist-documentation
+public_interfaces/*.py linguist-detectable=true
+public_interfaces/*.dart linguist-detectable=true
+public_interfaces/*.sh linguist-detectable=true
+public_interfaces/*.ps1 linguist-detectable=true
+public_interfaces/*.c linguist-detectable=true
+public_interfaces/*.iss linguist-detectable=true
