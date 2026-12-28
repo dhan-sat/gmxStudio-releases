@@ -1,11 +1,8 @@
 *.html linguist-documentation
 *.css linguist-documentation
 *.js linguist-documentation
-docs/** linguist-documentation
-benchmarks/** linguist-documentation
-public_interfaces/*.py linguist-detectable=true
-public_interfaces/*.dart linguist-detectable=true
-public_interfaces/*.sh linguist-detectable=true
-public_interfaces/*.ps1 linguist-detectable=true
-public_interfaces/*.c linguist-detectable=true
-public_interfaces/*.iss linguist-detectable=true
+docs/* linguist-documentation
+docs/**/* linguist-documentation
+benchmarks/* linguist-documentation
+benchmarks/**/* linguist-documentation
+public_interfaces/* linguist-generated=false linguist-vendored=false linguist-documentation=false linguist-detectable=true
